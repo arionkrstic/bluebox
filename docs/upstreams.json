@@ -1,0 +1,28 @@
+{
+  "scope": "research-only; no runtime dependency installed or approved",
+  "rune": {
+    "repository": "https://github.com/anomalyco/rune",
+    "rev": "2d290c880c392249b4452c8865fdda2c8ea63514",
+    "same_rev_for": [
+      "rune",
+      "rune-kit",
+      "rune-kit-core",
+      "rune-headless",
+      "rune-cli"
+    ],
+    "license": "MIT"
+  },
+  "imsg": {
+    "repository": "https://github.com/openclaw/imsg",
+    "tag": "v0.22.0",
+    "rev": "03659362796f995b4b13c6299306b1a5b537846d",
+    "license": "MIT",
+    "guest_candidate": "https://github.com/openclaw/imsg/releases/download/v0.22.0/imsg-macos.zip",
+    "sha256": "45dd38290a956e208cb5a4031fca172c550297a29d9704179e00f2263a5211bb",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "trust": "digest and archive inspection only; not executed or signature-verified"
+  }
+}
