@@ -1,0 +1,52 @@
+## Sources
+
+[1] https://www.apple.com/legal/sla/docs/macOSSonoma.pdf — Apple • Sonoma English SLA §§2–3
+[2] https://www.apple.com/legal/sla/docs/macOSTahoe.pdf — Apple • Tahoe English SLA §§2–3
+[3] https://www.apple.com/legal/sla/docs/macOS27.pdf — Apple • macOS 27 English SLA §§2–3
+[4] https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.json — Apple • Virtualization and iCloud
+[5] https://support.apple.com/en-us/108791 — Apple • Activation diagnostics
+[6] https://www.apple.com/legal/internet-services/icloud/en/terms.html — Apple • iCloud terms
+[7] https://www.qemu.org/docs/master/system/whpx.html — QEMU • WHPX
+[8] https://www.qemu.org/docs/master/interop/qemu-qmp-ref.html — QEMU • Control reference
+[9] https://www.qemu.org/docs/master/system/invocation.html — QEMU • Invocation
+[10] https://www.qemu.org/docs/master/tools/qemu-img.html — QEMU • Image tools
+[11] https://www.qemu.org/docs/master/about/license.html — QEMU • License
+[12] https://libvirt.org/drvqemu.html — libvirt • QEMU driver
+[13] https://raw.githubusercontent.com/anomalyco/rune/2d290c880c392249b4452c8865fdda2c8ea63514/crates/rune/README.md — Rune • Native Rust guide
+[14] https://raw.githubusercontent.com/anomalyco/rune/2d290c880c392249b4452c8865fdda2c8ea63514/crates/rune-shell/src/tray.rs — Rune • Tray backend
+[15] https://raw.githubusercontent.com/anomalyco/rune/2d290c880c392249b4452c8865fdda2c8ea63514/crates/rune-window/src/unix/wayland/window/mod.rs — Rune • Wayland window
+[16] https://api.github.com/repos/openclaw/imsg/releases/tags/v0.22.0 — imsg • Release
+[17] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/docs/permissions.md — imsg • Permissions
+[18] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/docs/rpc.md — imsg • JSON-RPC
+[19] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/docs/send.md — imsg • Sending and reactions
+[20] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/docs/linux.md — imsg • Linux preview
+[21] https://bluebubbles.app/faq — BlueBubbles • Feature limits
+[22] https://raw.githubusercontent.com/airmessage/airmessage-server/HEAD/README.md — AirMessage • Mac server
+[23] https://raw.githubusercontent.com/openclaw/openclaw/main/extensions/imessage/src/client.ts — OpenClaw • Client
+[24] https://raw.githubusercontent.com/NousResearch/hermes-agent/main/skills/apple/imessage/SKILL.md — Hermes • iMessage skill
+[25] https://docs.kernel.org/admin-guide/cgroup-v2.html — Linux • Memory control
+[26] https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex2 — Microsoft • Process accounting
+[27] https://raw.githubusercontent.com/insidegui/VirtualBuddy/main/README.md — VirtualBuddy • Platform
+[28] https://raw.githubusercontent.com/utmapp/UTM/v5.0.9-2/README.md — UTM • Architecture
+[29] https://raw.githubusercontent.com/kholia/OSX-KVM/master/README.md — OSX-KVM • Scope
+[30] https://www.qemu.org/docs/master/interop/qemu-ga.html — QEMU • Guest Agent
+[31] https://support.apple.com/guide/messages/set-up-messages-ichte16154fb/mac — Apple • Messages setup
+[32] https://raw.githubusercontent.com/anomalyco/rune/2d290c880c392249b4452c8865fdda2c8ea63514/README.md — Rune • Workspace
+[33] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/docs/advanced-imcore.md — imsg • Security boundary
+[34] https://raw.githubusercontent.com/openai/tart/2.43.0/LICENSE — Tart • Terms
+[35] https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html — GNU • GPL v2 §3
+[36] https://developer.apple.com/tutorials/data/documentation/virtualization/virtualize-macos-on-a-mac.json — Apple • Virtualize macOS
+[37] https://raw.githubusercontent.com/8thlyr/imessage-box/51ccd0f461b4509925a60faeade9de91fb6a1df3/REPORT.md — imessage-box • Tests and limits
+[38] https://raw.githubusercontent.com/8thlyr/imessage-box/51ccd0f461b4509925a60faeade9de91fb6a1df3/install.sh — imessage-box • Install checkpoints
+[39] https://raw.githubusercontent.com/8thlyr/imessage-box/51ccd0f461b4509925a60faeade9de91fb6a1df3/lib/boxctl.py — imessage-box • Controller
+[40] https://developer.apple.com/tutorials/data/documentation/appkit/nsworkspace/didlaunchapplicationnotification.json — Apple • App launch
+[41] https://developer.apple.com/tutorials/data/documentation/coreservices/3025784-aedeterminepermissiontoautomatet.json — Apple • Automation preflight
+[42] https://developer.apple.com/tutorials/data/documentation/cloudkit/ckcontainer/accountstatus(completionhandler:).json — Apple • CloudKit status
+[43] https://developer.apple.com/tutorials/data/documentation/macos-release-notes/macos-27-release-notes.json — Apple • macOS 27 release notes
+[44] https://developer.apple.com/news/?id=oqng0zjk — Apple • Permission changes
+[45] https://raw.githubusercontent.com/openclaw/imsg/03659362796f995b4b13c6299306b1a5b537846d/Sources/IMsgCore/MessageStore+Accounts.swift — imsg • Account evidence
+[46] https://developer.apple.com/tutorials/data/documentation/security/accessing-files-from-the-macos-app-sandbox.json — Apple • File access
+[47] https://raw.githubusercontent.com/8thlyr/imessage-box/51ccd0f461b4509925a60faeade9de91fb6a1df3/README.md — imessage-box • Headless choices
+[48] https://developer.apple.com/tutorials/data/documentation/appkit/nsrunningapplication/isfinishedlaunching.json — Apple • Running application
+[49] https://developer.apple.com/tutorials/data/documentation/callkit.json — Apple • CallKit overview
+[50] https://developer.apple.com/support/downloads/terms/apple-developer-program/Apple-Developer-Program-License-Agreement-English.pdf — Apple • Developer Program agreement, Live Assistance

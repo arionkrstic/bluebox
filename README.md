@@ -12,6 +12,12 @@ The intended host is Rust with native Rune. The guest would run upstream imsg. E
 
 [Contribute](CONTRIBUTING.md) · [Report a concern](SECURITY.md) · [Work board](agents/BOARD.md) · [Notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
 
+## Planning guide
+
+[Start here](docs/PLAN.md) · [Decision record](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Setup checks](docs/DETECTION.md) · [Proposed interface](docs/Bluebox-studies.html) · [Test plan](docs/TESTING.md) · [Order of work](ROADMAP.md) · [Source index](docs/SOURCES.md)
+
+Open the downloaded HTML study offline to inspect the proposed states. It is not a web frontend. Genuine Apple sign-in, explicit permissions and automatic advancement only on reliable evidence are requirements. Headless Linux is a separate test target. A future FaceTime Audio call to a chosen agent belongs to A1; no supported duplex endpoint has been established.
+
 ## Live roadmap
 
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
@@ -21,8 +27,8 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 
 - [x] P0.1 · done · Establish an independent tree, policy, checks and notices
 - [x] P0.2 · done · Inspect reference boundaries, primary sources and dependency candidates
-- [ ] P0.3 · active · Write engineering decisions, release gates and experiment protocol
-- [ ] P0.4 · active · Draw and inspect compact light and dark state studies
+- [x] P0.3 · done · Write engineering decisions, release gates and experiment protocol
+- [x] P0.4 · done · Draw and inspect compact light and dark state studies
 - [ ] P0.5 · active · Validate review packet, citations and checklist parity
 - [ ] P0.6 · unverified · Exercise the progress workflow on GitHub after push approval
 
@@ -76,6 +82,23 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] V1.6 · blocked · Prove console-session startup, permissions and revocation
 - [ ] V1.7 · blocked · Separate account activation, cloud sync and actual service readiness
 
+### S1 · Evidence-driven setup and recovery · blocked
+
+- [ ] S1.1 · blocked · Define capability evidence, expiry, five states and invalidation dependencies
+- [ ] S1.2 · blocked · Prove boot, session, helper and transport checks independently
+- [ ] S1.3 · blocked · Validate Messages launch versus account and activation evidence per OS
+- [ ] S1.4 · blocked · Test effective file access and sender-specific Apple Events grants
+- [ ] S1.5 · blocked · Verify watch, read and send independently with no unsolicited traffic
+- [ ] S1.6 · blocked · Advance automatically on fresh evidence and reopen only the failed step
+- [ ] S1.7 · blocked · Reject visual automation and timer-based completion in every setup path
+
+### N1 · Headless Linux and temporary display · blocked
+
+- [ ] N1.1 · blocked · Prove service-only boot with no graphical host or continuous rendering
+- [ ] N1.2 · blocked · Validate private display lease, peer binding, expiry and revocation
+- [ ] N1.3 · blocked · Verify CLI and Rune parity, disconnect survival and secure reopen
+- [ ] N1.4 · blocked · Qualify locked-start behavior and consented reauthentication without reset
+
 ### R1 · Rune shell · blocked
 
 - [ ] R1.1 · blocked · Qualify a shared pinned native revision and locked build graph
@@ -128,6 +151,14 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] D1.5 · blocked · Obtain explicit publication approval and verify public content and CI
 - [ ] D1.6 · blocked · Approve release candidate and verify signed assets from clean machines
 
+### A1 · FaceTime Audio to your agents · deferred
+
+- [ ] A1.1 · deferred · Verify a supported FaceTime Audio endpoint and two-way media entitlement
+- [ ] A1.2 · deferred · Map an incoming call to a chosen local agent with caller consent and disclosure
+- [ ] A1.3 · deferred · Prove full-duplex voice, interruption, mute and hang-up with synthetic audio
+- [ ] A1.4 · deferred · Test denial, wrong-agent isolation, dropped calls and zero retained audio
+- [ ] A1.5 · deferred · Verify an approved real FaceTime Audio call independently of ordinary VoIP
+
 ### X1 · Later scope · deferred
 
 - [ ] X1.1 · deferred · Qualify additional Linux families and architectures
@@ -139,3 +170,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · P0.1 — Claimed the clean planning repository and contributor checks.
 - 2026-12-19 · P0.2 — Reviewed the reference and source snapshots against license and messaging boundaries.
 - 2026-12-19 · P0.1 — Completed local progress controls and recorded the candidate dependency lock.
+- 2026-12-19 · P0.3 — Engineering plan and source review claimed.
+- 2026-12-19 · P0.4 — UI state studies claimed.
+- 2026-12-19 · P0.5 — Review packet and evidence checks claimed.
+- 2026-12-19 · P0.3 — Added headless operation, detection and FaceTime Audio research gates.
+- 2026-12-19 · P0.3 — Documented the platform gates, setup evidence, recovery, sourcing and qualification protocol.
+- 2026-12-19 · P0.4 — Rendered and inspected light and dark studies, including denial and interruption.

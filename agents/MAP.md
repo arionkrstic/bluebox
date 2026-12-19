@@ -4,3 +4,10 @@
 - agents/BOARD.md: claims. agents/WORKLOG.md: chronological evidence. `python3 agents/test_progress.py`: isolated fixtures. `.githooks/pre-commit` invokes `agents/progress.py` on the index; `.github/workflows/progress.yml` uses its BASE TIP mode.
 - docs/upstreams.json: proposal pins; docs/licenses/: verbatim MIT notices. THIRD_PARTY_NOTICES.md: distribution responsibilities. LICENSE: original work only.
 - No implementation, build targets or released artifacts.
+## Planning sources
+
+- docs/PLAN.md → decision summary; docs/DECISIONS.md → G1 rights, versions and scope. ROADMAP.md → sequencing plus A1 voice decision. docs/SOURCES.md → numbered references across documents.
+- docs/REFERENCE.md → prior architecture and Windows failures. evidence/REFERENCE.md → bounded Linux resource sample. docs/UPSTREAM.md → alternatives, dependency and imessage-box review.
+- docs/ARCHITECTURE.md → H1, L1, W1 and N1 ownership, IPC and display lease. docs/INSTALLATION.md → V1 stages. docs/DETECTION.md → S1 state machines and capability matrix. docs/RECOVERY.md → F1 response rules.
+- docs/DESIGN.md and docs/Bluebox-studies.html → R1. Open offline; choose a state and theme. The illustrative controls have no runtime access.
+- docs/MESSAGING.md → M1 / C1 CLI, stream, staging and uncertain delivery. docs/SECURITY.md → privacy and grants. docs/TESTING.md → E1 fixture and T1 budgets. docs/RELEASE.md → D1 packaging and removal.

@@ -15,3 +15,33 @@
 - Evidence: Missing script initially prevented execution. A files-only rule accepted a rewritten log. Added byte-prefix, field and date/ID checks; disposable fixtures now pass including a bad middle commit. No hosted run.
 - Blockers: Branch protection and publication await authorization.
 - Next: Review documents and mockups against the roadmap. Revert policy changes only through a logged correction.
+## 2026-12-19 · P0.3 · Planning editor · main · active
+- Work: Engineering plan and source review. Scope limited to planning assets.
+- Evidence: Reviewed applicable project constraints; no execution authorized for product features.
+- Blockers: No authority to claim a functioning service.
+- Next: Cross-check against sources, render states and verify checklist coverage.
+## 2026-12-19 · P0.4 · Planning editor · main · active
+- Work: UI state studies. Scope limited to planning assets.
+- Evidence: Reviewed applicable project constraints; no execution authorized for product features.
+- Blockers: No authority to claim a functioning service.
+- Next: Cross-check against sources, render states and verify checklist coverage.
+## 2026-12-19 · P0.5 · Planning editor · main · active
+- Work: Review packet and evidence checks. Scope limited to planning assets.
+- Evidence: Reviewed applicable project constraints; no execution authorized for product features.
+- Blockers: No authority to claim a functioning service.
+- Next: Cross-check against sources, render states and verify checklist coverage.
+## 2026-12-19 · P0.3 · Planning editor · main · active
+- Work: Revised setup, capability matrix, health states and roadmap. Added future voice research. Set SSD-only recovery policy.
+- Evidence: Compared public installation reports with upstream code. Account history does not prove current sign-in. No credentials, UI automation or calls used. Verified source, scratch and independent baseline on SSD.
+- Blockers: A general FaceTime media endpoint and Apple service eligibility remain unproven.
+- Next: Verify headless conditions, review art and release criteria.
+## 2026-12-19 · P0.3 · Planning editor · main · done
+- Work: Recorded engineering, comparison, consent, distribution, detector and experiment plans. Added a primary source index and a scoped reference sample.
+- Evidence: Research lock checked against tagged source, report and release metadata. Citation check initially truncated a parenthesized API URL; corrected bare URL handling. Fifty distinct references matched the evidence ledger. No guest, service or functional messaging test.
+- Blockers: Standard non-Apple route not cleared; authentication and FaceTime interfaces not proven.
+- Next: Confirm G1.6 prior to the isolated E1 fixture. Reopen decisions only against new evidence.
+## 2026-12-19 · P0.4 · Planning editor · main · done
+- Work: Authored offline state studies; no application implementation.
+- Evidence: Chromium checked 19 states at three widths in two themes. 114 layout checks with no overflow failures. Inspected overview and detail renders. Refusal, pause/resume and stop/cancel transitions passed.
+- Blockers: No Rune binary or platform test. Visual study only.
+- Next: Review proposed boundaries and verify PDF reproduction.
