@@ -23,13 +23,13 @@ Open the downloaded HTML study offline to inspect the proposed states. It is not
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
 
-### P0 · Research and review · active
+### P0 · Research and review · unverified
 
 - [x] P0.1 · done · Establish an independent tree, policy, checks and notices
 - [x] P0.2 · done · Inspect reference boundaries, primary sources and dependency candidates
 - [x] P0.3 · done · Write engineering decisions, release gates and experiment protocol
 - [x] P0.4 · done · Draw and inspect compact light and dark state studies
-- [ ] P0.5 · active · Validate review packet, citations and checklist parity
+- [x] P0.5 · done · Validate review packet, citations and checklist parity
 - [ ] P0.6 · unverified · Exercise the progress workflow on GitHub after push approval
 
 ### G1 · Rights and scope · ready
@@ -176,3 +176,4 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · P0.3 — Added headless operation, detection and FaceTime Audio research gates.
 - 2026-12-19 · P0.3 — Documented the platform gates, setup evidence, recovery, sourcing and qualification protocol.
 - 2026-12-19 · P0.4 — Rendered and inspected light and dark studies, including denial and interruption.
+- 2026-12-19 · P0.5 — Verified PDF, roadmap and source parity, including A1.1–A1.5 for FaceTime Audio to personal agents. Remote checks await publication approval.

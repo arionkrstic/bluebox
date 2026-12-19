@@ -11,3 +11,4 @@
 - docs/ARCHITECTURE.md → H1, L1, W1 and N1 ownership, IPC and display lease. docs/INSTALLATION.md → V1 stages. docs/DETECTION.md → S1 state machines and capability matrix. docs/RECOVERY.md → F1 response rules.
 - docs/DESIGN.md and docs/Bluebox-studies.html → R1. Open offline; choose a state and theme. The illustrative controls have no runtime access.
 - docs/MESSAGING.md → M1 / C1 CLI, stream, staging and uncertain delivery. docs/SECURITY.md → privacy and grants. docs/TESTING.md → E1 fixture and T1 budgets. docs/RELEASE.md → D1 packaging and removal.
+- evidence/REVIEW.md → P0.5 document and mockup checks, scope limits and reproduction criteria. A1.1–A1.5 are in README.md; ROADMAP.md defines the FaceTime Audio boundary.

@@ -45,3 +45,8 @@
 - Evidence: Chromium checked 19 states at three widths in two themes. 114 layout checks with no overflow failures. Inspected overview and detail renders. Refusal, pause/resume and stop/cancel transitions passed.
 - Blockers: No Rune binary or platform test. Visual study only.
 - Next: Review proposed boundaries and verify PDF reproduction.
+## 2026-12-19 · P0.5 · Planning editor · main · done
+- Work: Compared the packet to the planning revision and recorded the review. A1 covers an actual FaceTime Audio call to a chosen agent, not generic voice.
+- Evidence: See evidence/REVIEW.md. Reviewed 38 pages, matched 91 checklist entries and 50 references. The desktop preview readback timed out; independent Chromium rendering and inspection succeeded.
+- Blockers: Public release, remote CI, real messaging and FaceTime are unverified. No rights established for the target PC guest.
+- Next: Review G1.1 and the exact boundaries in docs/TESTING.md before G1.6. Keep E1 stopped pending approval. To reproduce the initial proof use the engineering-review snapshot.
