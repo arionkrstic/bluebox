@@ -168,8 +168,8 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] D1.1 · blocked · Review component licenses, corresponding source, SBOM and signatures
 - [ ] D1.2 · blocked · Validate Linux packages, update rollback and full removal
 - [ ] D1.3 · blocked · Validate Windows installer, update rollback and full removal
-- [ ] D1.4 · blocked · Test private reporting, branch protection and public-history scan
-- [ ] D1.5 · unverified · Obtain explicit publication approval and verify public content and CI
+- [ ] D1.4 · unverified · Test private reporting, branch protection and public-history scan
+- [x] D1.5 · done · Obtain explicit publication approval and verify public content and CI
 - [ ] D1.6 · blocked · Approve release candidate and verify signed assets from clean machines
 
 ### A1 · FaceTime Audio to your agents · deferred
@@ -207,3 +207,6 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · R1.1 — Built the native Rune diagnostics with a separate QA feature and no default UI dependency.
 - 2026-12-19 · D1.5 — Prepared a sanitized source candidate and retained independent review before push.
 - 2026-12-19 · E1.2 — Recorded Linux display continuity and kept the full lifecycle gate open.
+- 2026-12-19 · D1.5 — Published the independently reviewed diagnostic source and verified the public tree and all three hosted jobs.
+- 2026-12-19 · D1.4 — Claimed repository enforcement and private reporting checks.
+- 2026-12-19 · D1.4 — Enabled private security reporting and required all three checks on main, including for administrators.

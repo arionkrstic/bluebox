@@ -95,3 +95,18 @@
 - Evidence: 602 contiguous heartbeats over 602.11 seconds with 20 RFB sessions, one abrupt exit and one boot. See evidence/LAB.md for trial identity, correction and limitations.
 - Blockers: Clean host, real owner restart, delayed-generation controls and Windows are outstanding.
 - Next: Repeat with the candidate owner on a clean Linux host. Do not infer messaging from a heartbeat.
+## 2026-12-19 · D1.5 · Integrator · main · done
+- Work: Published the independently reviewed diagnostic source and verified the public tree and all three hosted jobs.
+- Evidence: B15 passed tree 2892de0efb6a192f752f6e365406be8273689419. Revision 9e50149 matched local and anonymous reads. Actions 50581199186: record passed, Ubuntu 12 tests with UI, Windows 9 without UI. All 48 tracked files restored from independent local Git history.
+- Blockers: Checkout action carries a Node runtime deprecation warning. Not a Windows UI, WHPX, installer, account or message test. No release authorized.
+- Next: Run the private owner experiment on a clean Linux host, then qualify WHPX separately. Roll back with a logged revert, never a force push.
+## 2026-12-19 · D1.4 · Integrator · docs/preview-verification · active
+- Work: Check publication safeguards and document the checked-branch workflow.
+- Evidence: The three jobs passed but were not required. Private reporting was off. The privacy scan flagged the owner name in a proposed CI link; retained the numeric run ID instead.
+- Blockers: No end-to-end advisory submission; do not open a fictitious report.
+- Next: Verify settings by reading them back and run the existing test suite on the short branch before advancing main.
+## 2026-12-19 · D1.4 · Integrator · docs/preview-verification · paused
+- Work: Required linear history and all three Actions checks on main, including for administrators. Enabled private vulnerability reports. Updated security and contribution guidance.
+- Evidence: Read back strict checks, no force pushes or deletions, and reporting enabled. Verified six isolated writer indexes against the progress guard after clearing a temporary review index override. Nine review assignments included the final source gate. B07 and B10 left clean-host reproduction and service ownership open; see evidence/LAB.md.
+- Blockers: Reporting delivery has not been exercised. The guard checks structure, not accuracy or the integrity of proposed workflow edits.
+- Next: Verify the checked branch and main by revision. Before release, arrange an authorized private channel test and confirm receipt; report configuration drift privately.

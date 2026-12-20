@@ -24,3 +24,7 @@ target/debug/bluebox-ui --theme dark --script open.json --snap dark.png --at 1
 ```
 
 [Actual renders](window.png), 800 × 568 each. The two views were inspected for fit, labels and the unavailable state. KVM is intentionally absent here. Live service ownership, permission revocation, keyboard/accessibility qualification and real message delivery are not established.
+
+## Published source
+
+GitHub Actions run `50581199186` at `9e50149` passed the per-commit guard, Ubuntu default (10) and UI-enabled (12 total) tests and Windows default tests (9; the Linux device test is not compiled). Hosted Windows tests do **not** exercise Rune or WHPX. The checkout action produced a non-blocking Node runtime deprecation warning. No release assets were published.
