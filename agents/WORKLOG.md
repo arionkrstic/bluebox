@@ -50,3 +50,13 @@
 - Evidence: See evidence/REVIEW.md. Reviewed 38 pages, matched 91 checklist entries and 50 references. The desktop preview readback timed out; independent Chromium rendering and inspection succeeded.
 - Blockers: Public release, remote CI, real messaging and FaceTime are unverified. No rights established for the target PC guest.
 - Next: Review G1.1 and the exact boundaries in docs/TESTING.md before G1.6. Keep E1 stopped pending approval. To reproduce the initial proof use the engineering-review snapshot.
+## 2026-12-19 · G1.6 · Integrator · main · done
+- Work: Approved public planning and isolated non-Apple work. Keep the no-Mac goal; do not ship an Apple provisioning path.
+- Evidence: The distribution boundary was reviewed. Public research source and isolated fixture work are separate from a release.
+- Blockers: No Apple distribution grant or brand clearance.
+- Next: Freeze the lab inputs; keep restricted work closed.
+## 2026-12-19 · P0.6 · Integrator · main · active
+- Work: Claimed the source preview, host probe, isolated Linux experiment and independent review.
+- Evidence: Structural baseline and full history checks passed; no code published yet. Each numbered assignment has an isolated branch and handoff.
+- Blockers: Real platform and remote gates still open.
+- Next: Scan reachable history, publish approved scope and inspect Actions.

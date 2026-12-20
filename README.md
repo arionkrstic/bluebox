@@ -23,44 +23,44 @@ Open the downloaded HTML study offline to inspect the proposed states. It is not
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
 
-### P0 · Research and review · unverified
+### P0 · Research and review · active
 
 - [x] P0.1 · done · Establish an independent tree, policy, checks and notices
 - [x] P0.2 · done · Inspect reference boundaries, primary sources and dependency candidates
 - [x] P0.3 · done · Write engineering decisions, release gates and experiment protocol
 - [x] P0.4 · done · Draw and inspect compact light and dark state studies
 - [x] P0.5 · done · Validate review packet, citations and checklist parity
-- [ ] P0.6 · unverified · Exercise the progress workflow on GitHub after push approval
+- [ ] P0.6 · active · Exercise the progress workflow on GitHub after push approval
 
-### G1 · Rights and scope · ready
+### G1 · Rights and scope · blocked
 
-- [ ] G1.1 · ready · Review no-Mac grant requirements with the owner
+- [x] G1.1 · done · Review no-Mac grant requirements with the owner
 - [ ] G1.2 · blocked · Obtain a written basis covering distribution and enabling non-Apple use
 - [ ] G1.3 · blocked · Resolve service automation, remote display and relay interpretation
 - [ ] G1.4 · blocked · Approve or decline a separate physical Mac option explicitly
-- [ ] G1.5 · blocked · Clear name, trademarks and public-source scope before publication
-- [ ] G1.6 · blocked · Approve the exact plan and permitted experiment boundaries
+- [ ] G1.5 · unverified · Clear name, trademarks and public-source scope before publication
+- [x] G1.6 · done · Approve the exact plan and permitted experiment boundaries
 
-### E1 · First experiment · blocked
+### E1 · First experiment · active
 
-- [ ] E1.1 · blocked · Freeze a disposable non-Apple guest fixture and emulator hashes
-- [ ] E1.2 · blocked · Test KVM control, heartbeat and viewer separation
+- [ ] E1.1 · active · Freeze a disposable non-Apple guest fixture and emulator hashes
+- [ ] E1.2 · active · Test KVM control, heartbeat and viewer separation
 - [ ] E1.3 · blocked · Test WHPX control, heartbeat and viewer separation independently
-- [ ] E1.4 · blocked · Inject a missing shutdown acknowledgment and prove bounded recovery
+- [ ] E1.4 · active · Inject a missing shutdown acknowledgment and prove bounded recovery
 - [ ] E1.5 · blocked · Review evidence and decide direct QMP versus delegated lifecycle
 
-### H1 · Host core · blocked
+### H1 · Host core · active
 
-- [ ] H1.1 · blocked · Define versioned service actions, events and error envelopes
+- [ ] H1.1 · active · Define versioned service actions, events and error envelopes
 - [ ] H1.2 · blocked · Enforce one owner, generation checks and stale process rejection
 - [ ] H1.3 · blocked · Separate saved, applied and guest-confirmed settings
 - [ ] H1.4 · blocked · Validate atomic config recovery and interrupted migrations
 - [ ] H1.5 · blocked · Enforce local peer identity, per-client scopes and revocation
 - [ ] H1.6 · blocked · Protect secrets and reject unauthenticated management access
 
-### L1 · Linux integration · blocked
+### L1 · Linux integration · active
 
-- [ ] L1.1 · blocked · Validate KVM permissions in the actual service session
+- [ ] L1.1 · active · Validate KVM permissions in the actual service session
 - [ ] L1.2 · blocked · Test Intel and AMD acceleration on Mint and Ubuntu
 - [ ] L1.3 · blocked · Package user unit, graphical launch and safe shutdown
 - [ ] L1.4 · blocked · Exercise Cinnamon, X11 and Wayland tray loss and reactivation
@@ -82,9 +82,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] V1.6 · blocked · Prove console-session startup, permissions and revocation
 - [ ] V1.7 · blocked · Separate account activation, cloud sync and actual service readiness
 
-### S1 · Evidence-driven setup and recovery · blocked
+### S1 · Evidence-driven setup and recovery · active
 
-- [ ] S1.1 · blocked · Define capability evidence, expiry, five states and invalidation dependencies
+- [ ] S1.1 · active · Define capability evidence, expiry, five states and invalidation dependencies
 - [ ] S1.2 · blocked · Prove boot, session, helper and transport checks independently
 - [ ] S1.3 · blocked · Validate Messages launch versus account and activation evidence per OS
 - [ ] S1.4 · blocked · Test effective file access and sender-specific Apple Events grants
@@ -99,10 +99,10 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] N1.3 · blocked · Verify CLI and Rune parity, disconnect survival and secure reopen
 - [ ] N1.4 · blocked · Qualify locked-start behavior and consented reauthentication without reset
 
-### R1 · Rune shell · blocked
+### R1 · Rune shell · active
 
-- [ ] R1.1 · blocked · Qualify a shared pinned native revision and locked build graph
-- [ ] R1.2 · blocked · Render onboarding, refusal, resume and genuine UI handoff states
+- [ ] R1.1 · active · Qualify a shared pinned native revision and locked build graph
+- [ ] R1.2 · active · Render onboarding, refusal, resume and genuine UI handoff states
 - [ ] R1.3 · blocked · Bind main window, tray and diagnostics to independent readiness facts
 - [ ] R1.4 · blocked · Implement restart-aware settings and accessible keyboard navigation
 - [ ] R1.5 · blocked · Exercise scripted trees, screenshots and interaction failures
@@ -118,9 +118,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] M1.6 · blocked · Stage attachments both ways with quotas, hash checks and expiry
 - [ ] M1.7 · blocked · Verify consented end-to-end send, receive and recipient confirmation
 
-### C1 · Developer access · blocked
+### C1 · Developer access · active
 
-- [ ] C1.1 · blocked · Freeze management CLI, exit semantics and JSON schemas
+- [ ] C1.1 · active · Freeze management CLI, exit semantics and JSON schemas
 - [ ] C1.2 · blocked · Compare shim output, stderr, exit and interrupt behavior to the pin
 - [ ] C1.3 · blocked · Exercise persistent RPC, backpressure and revoked clients
 - [ ] C1.4 · blocked · Validate OpenClaw and Hermes separately with synthetic fixtures
@@ -142,13 +142,13 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] T1.4 · blocked · Observe unassisted fresh users on each candidate package
 - [ ] T1.5 · blocked · Publish only passing platform cells and explicit exclusions
 
-### D1 · Distribution · blocked
+### D1 · Distribution · active
 
 - [ ] D1.1 · blocked · Review component licenses, corresponding source, SBOM and signatures
 - [ ] D1.2 · blocked · Validate Linux packages, update rollback and full removal
 - [ ] D1.3 · blocked · Validate Windows installer, update rollback and full removal
 - [ ] D1.4 · blocked · Test private reporting, branch protection and public-history scan
-- [ ] D1.5 · blocked · Obtain explicit publication approval and verify public content and CI
+- [ ] D1.5 · active · Obtain explicit publication approval and verify public content and CI
 - [ ] D1.6 · blocked · Approve release candidate and verify signed assets from clean machines
 
 ### A1 · FaceTime Audio to your agents · deferred
@@ -177,3 +177,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · P0.3 — Documented the platform gates, setup evidence, recovery, sourcing and qualification protocol.
 - 2026-12-19 · P0.4 — Rendered and inspected light and dark studies, including denial and interruption.
 - 2026-12-19 · P0.5 — Verified PDF, roadmap and source parity, including A1.1–A1.5 for FaceTime Audio to personal agents. Remote checks await publication approval.
+- 2026-12-19 · G1.6 — Approved public planning and isolated non-Apple work. Keep the no-Mac goal; do not ship an Apple provisioning path.
+- 2026-12-19 · P0.6 — Claimed the source preview, host probe, isolated Linux experiment and independent review.

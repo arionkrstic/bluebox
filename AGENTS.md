@@ -20,3 +20,7 @@ Under README Progress add `- YYYY-MM-DD · P0.1 — Factual delta.` with the act
 ```
 
 Use active, paused, blocked or done for records. Only done roadmap children have an x. A parent is done only when every child is done. Use active for ongoing work, ready for unblocked work, blocked for missing decisions or prerequisites, unverified for work awaiting proof and deferred for intentionally later scope.
+
+## Keep changes small
+
+Use the smallest patch that proves the behavior. Prefer standard library facilities and one shared source of truth. No placeholder subsystems or speculative extension points. Isolated contributors update the same records in their own branch; the integrator reconciles them into a single linear commit with evidence. Read-only reviewers have their claim and disposition logged by the integrator.
