@@ -1,0 +1,19 @@
+[package]
+name = "bluebox"
+version = "0.1.0-dev"
+edition = "2024"
+license = "MIT"
+publish = false
+default-run = "bluebox"
+
+[features]
+ui = ["dep:rune"]
+qa = ["ui", "rune/tooling"]
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "2d290c880c392249b4452c8865fdda2c8ea63514", optional = true, default-features = false, features = ["embedded-sans", "x11", "cpu-boot", "a11y-tree"] }
+
+[[bin]]
+name = "bluebox-ui"
+path = "src/bin/bluebox-ui.rs"
+required-features = ["ui"]

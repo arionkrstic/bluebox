@@ -3,7 +3,15 @@
 - README.md: task IDs and live status. AGENTS.md: claim and append format for all contributors. CLAUDE.md routes to it. CONTRIBUTING.md: scope. SECURITY.md: private disclosure.
 - agents/BOARD.md: claims. agents/WORKLOG.md: chronological evidence. `python3 agents/test_progress.py`: isolated fixtures. `.githooks/pre-commit` invokes `agents/progress.py` on the index; `.github/workflows/progress.yml` uses its BASE TIP mode.
 - docs/upstreams.json: proposal pins; docs/licenses/: verbatim MIT notices. THIRD_PARTY_NOTICES.md: distribution responsibilities. LICENSE: original work only.
-- No implementation, build targets or released artifacts.
+
+## Diagnostic preview
+
+- Cargo.toml and Cargo.lock: one Rust package, CLI by default; `ui` enables native Rune, `qa` adds tooling only for developer captures. No guest binary or service.
+- src/main.rs and src/args.rs: C1.1, query dispatch and exact syntax. tests/cli.rs: subprocess output and error contract. `cargo test --locked`.
+- src/lib.rs and src/host.rs: build status and L1.1 process-local KVM open. src/evidence.rs: S1.1 epoch, validity window and explicit invalidation; not wired to a helper.
+- src/bin/bluebox-ui.rs: R1.1–R1.3, `view`, `State`, launch-time KVM and keyed interaction tests. `cargo test --locked --features ui`.
+- evidence/HOST.md and evidence/window.png: scope and actual renders. evidence/LAB.md: E1.1, E1.2, E1.4, H1.2 findings from an external lab, not shipped runtime code. .github/workflows/progress.yml: record guard and host checks.
+
 ## Planning sources
 
 - docs/PLAN.md → decision summary; docs/DECISIONS.md → G1 rights, versions and scope. ROADMAP.md → sequencing plus A1 voice decision. docs/SOURCES.md → numbered references across documents.

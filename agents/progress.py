@@ -28,7 +28,8 @@ def check(before,after):
         changes[name]=(old,new)
     old,new=changes['agents/WORKLOG.md']
     require(new.startswith(old),'worklog must be append-only')
-    entries=re.split(r'^## ',new[len(old):].decode(),flags=re.M)[1:]
+    prefix,*entries=re.split(r'^## ',new[len(old):].decode(),flags=re.M)
+    require(not prefix.strip() or (not old and prefix.strip()=='# Engineering record'),'unexpected worklog prefix')
     key=r'(\d{4}-\d\d-\d\d · [A-Z]\d+\.\d+)'
     prev,now=(s.decode() for s in changes['README.md'])
     def progress(s):
@@ -38,22 +39,34 @@ def check(before,after):
     for (k,line),count in added.items():
         required[k]+=count
     require(entries and required,'append dated progress and worklog')
-    ids=re.findall(r'^- \[([ x])\] ([A-Z]\d+\.\d+) · (\w+) · ',now,re.M)
+    row=r'^- \[([ x])\] ([A-Z]\d+\.\d+) · (\w+) · '
+    def roadmap_text(s):
+        return s.split('## Live roadmap\n',1)[-1].partition('## Progress\n')[0]
+    roadmap=roadmap_text(now)
+    ids=re.findall(row,roadmap,re.M)
+    candidates=re.findall(r'^[ \t]*[-*+][ \t]*\[',roadmap,re.M)
+    require(len(ids)==len(candidates),'malformed roadmap checkbox')
     labels={i for _,i,_ in ids}
+    missing={i for _,i,_ in re.findall(row,roadmap_text(prev),re.M)}-labels
+    require(not missing,'missing roadmap IDs: '+', '.join(sorted(missing)))
     require(len(ids)==len(labels),'duplicate roadmap ID')
-    parents=dict(re.findall(r'^### ([A-Z]\d+) · .+ · (\w+)$',now,re.M))
+    parents=dict(re.findall(r'^### ([A-Z]\d+) · .+ · (\w+)$',roadmap,re.M))
+    states=('active','ready','blocked','deferred','unverified','done')
     for mark,i,state in ids:
-        require(state in ('active','ready','blocked','deferred','unverified','done') and (mark=='x')==(state=='done'),'checkbox '+i)
+        require(state in states and (mark=='x')==(state=='done'),'checkbox '+i)
         require(i.split('.')[0] in parents,'missing parent '+i)
     for parent,state in parents.items():
         children=[v for _,i,v in ids if i.startswith(parent+'.')]
-        require(children and (state=='done')==all(v=='done' for v in children),'parent status '+parent)
+        require(state in states and children and (state=='done')==all(v=='done' for v in children),'parent status '+parent)
+    board=set(re.findall(r'(?<![\w.])[A-Z]\d+\.\d+\b(?!\.\d)',changes['agents/BOARD.md'][1].decode()))
     for entry in entries:
         m=re.match(key+r' · [^\n]+ · [^\n]+ · (active|paused|blocked|done)\n',entry)
         require(m,'log header')
         k=m[1]; ident=k.split(' · ')[1];required[k]-=1
-        require(ident in labels and ident in changes['agents/BOARD.md'][1].decode(),'unknown or unlisted ID '+ident)
-        for field in ['Work','Evidence','Blockers','Next']:
+        require(ident in labels and ident in board,'unknown or unlisted ID '+ident)
+        fields=['Work','Evidence','Blockers','Next']
+        require(len(entry[m.end():].rstrip().splitlines())==len(fields),'unexpected worklog content')
+        for field in fields:
             require(re.search(r'^- '+field+r': [^\s].*$',entry,re.M),'missing '+field)
     require(not any(required.values()),'progress and record dates/IDs must match')
 

@@ -1,5 +1,5 @@
 {
-  "scope": "research-only; no runtime dependency installed or approved",
+  "scope": "Rune is pinned in Cargo.toml and Cargo.lock; imsg is research only",
   "rune": {
     "repository": "https://github.com/anomalyco/rune",
     "rev": "2d290c880c392249b4452c8865fdda2c8ea63514",

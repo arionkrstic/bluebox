@@ -1,14 +1,35 @@
 # Bluebox
 
-A proposed local iMessage runtime for **Windows and Linux**. One small tray utility would manage the connection; a command-line interface would expose it to tools you choose. No Bluebox account, hosted relay, subscription or AI provider is planned.
+A small, local-first iMessage utility in development for **Windows and Linux**. The goal is to sign in through genuine macOS, close the viewer and use the connection from the tray or CLI. No Bluebox account, hosted relay or AI subscription.
 
-**Research only. No installer, supported host, messaging client or working command yet.** The central goal is a PC that needs no Mac. Apple's standard macOS terms block treating a non-Apple PC as an authorized macOS host, even with your own installer. A Mac-dependent edition is a separate decision, not a new prerequisite. [Read the terms](https://www.apple.com/legal/sla/docs/macOS27.pdf) (§§2B, 2J).
+**Developer preview · not a messaging client yet.** The Rust CLI can check local KVM access. The native Rune window can show that result, expand host details and switch appearances. No installer, background service, macOS provisioning or messaging is included.
 
-## What the experience should be
+![Native Rune window in light and dark mode](evidence/window.png)
 
-Open Bluebox, check compatibility, then sign in only in genuine macOS if an eligible route exists. Approve required permissions there. Close the display without stopping the connection. Check the tray for action, not messages. A running virtual machine alone must never produce a green “ready”.
+The image shows two actual Rune renders in an isolated environment without a KVM device. Device access, a running guest and working messaging are separate facts.
 
-The intended host is Rust with native Rune. The guest would run upstream imsg. Example **design vocabulary**, not commands you can install today: `bluebox status`, `bluebox doctor`, `bluebox imsg watch --json`. Never enter Apple credentials in Bluebox or an issue.
+## Try the preview
+
+From a source checkout with a current Rust toolchain and Git (tested on Linux x86-64):
+
+```sh
+cargo run --locked -- doctor
+cargo run --locked -- status --json
+cargo run --locked --features ui --bin bluebox-ui
+```
+
+The CLI has no third-party runtime dependency. Cargo may fetch the locked optional Rune source. The first UI build compiles Rune. No command starts a guest, opens Messages or needs elevated privileges.
+
+| Query | Meaning |
+|---|---|
+| `bluebox doctor [--json]` | Can this process open the Linux KVM device? This does not test acceleration. Other platforms report `unsupported` for this probe. |
+| `bluebox status [--json]` | Reports the limits of this build: runtime `unavailable`, messaging `unknown`. Not a scan for personal VMs. |
+
+JSON version 1; exit 0 means the query ran, not that messaging works. Unknown commands exit 2 without repeating arguments. [Validation](evidence/HOST.md) · [Disposable Linux experiment](evidence/LAB.md)
+
+## The no-Mac goal
+
+Apple’s [standard macOS terms](https://www.apple.com/legal/sla/docs/macOS27.pdf) (§§2B, 2J) do not establish permission for the intended non-Apple host. Supplying your own installer does not settle that restriction. No Mac-dependent edition has been substituted. Never enter Apple credentials in Bluebox or an issue. Apple and iMessage are third-party marks; this independent project is not affiliated with Apple.
 
 [Contribute](CONTRIBUTING.md) · [Report a concern](SECURITY.md) · [Work board](agents/BOARD.md) · [Notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
 
@@ -23,14 +44,14 @@ Open the downloaded HTML study offline to inspect the proposed states. It is not
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
 
-### P0 · Research and review · active
+### P0 · Research and review · done
 
 - [x] P0.1 · done · Establish an independent tree, policy, checks and notices
 - [x] P0.2 · done · Inspect reference boundaries, primary sources and dependency candidates
 - [x] P0.3 · done · Write engineering decisions, release gates and experiment protocol
 - [x] P0.4 · done · Draw and inspect compact light and dark state studies
 - [x] P0.5 · done · Validate review packet, citations and checklist parity
-- [ ] P0.6 · active · Exercise the progress workflow on GitHub after push approval
+- [x] P0.6 · done · Exercise the progress workflow on GitHub after push approval
 
 ### G1 · Rights and scope · blocked
 
@@ -41,26 +62,26 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] G1.5 · unverified · Clear name, trademarks and public-source scope before publication
 - [x] G1.6 · done · Approve the exact plan and permitted experiment boundaries
 
-### E1 · First experiment · active
+### E1 · First experiment · unverified
 
-- [ ] E1.1 · active · Freeze a disposable non-Apple guest fixture and emulator hashes
-- [ ] E1.2 · active · Test KVM control, heartbeat and viewer separation
+- [x] E1.1 · done · Freeze a disposable non-Apple guest fixture and emulator hashes
+- [ ] E1.2 · unverified · Test KVM control, heartbeat and viewer separation
 - [ ] E1.3 · blocked · Test WHPX control, heartbeat and viewer separation independently
-- [ ] E1.4 · active · Inject a missing shutdown acknowledgment and prove bounded recovery
+- [x] E1.4 · done · Inject a missing shutdown acknowledgment and prove bounded recovery
 - [ ] E1.5 · blocked · Review evidence and decide direct QMP versus delegated lifecycle
 
-### H1 · Host core · active
+### H1 · Host core · blocked
 
-- [ ] H1.1 · active · Define versioned service actions, events and error envelopes
+- [ ] H1.1 · blocked · Define versioned service actions, events and error envelopes
 - [ ] H1.2 · blocked · Enforce one owner, generation checks and stale process rejection
 - [ ] H1.3 · blocked · Separate saved, applied and guest-confirmed settings
 - [ ] H1.4 · blocked · Validate atomic config recovery and interrupted migrations
 - [ ] H1.5 · blocked · Enforce local peer identity, per-client scopes and revocation
 - [ ] H1.6 · blocked · Protect secrets and reject unauthenticated management access
 
-### L1 · Linux integration · active
+### L1 · Linux integration · unverified
 
-- [ ] L1.1 · active · Validate KVM permissions in the actual service session
+- [ ] L1.1 · unverified · Validate KVM permissions in the actual service session
 - [ ] L1.2 · blocked · Test Intel and AMD acceleration on Mint and Ubuntu
 - [ ] L1.3 · blocked · Package user unit, graphical launch and safe shutdown
 - [ ] L1.4 · blocked · Exercise Cinnamon, X11 and Wayland tray loss and reactivation
@@ -82,9 +103,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] V1.6 · blocked · Prove console-session startup, permissions and revocation
 - [ ] V1.7 · blocked · Separate account activation, cloud sync and actual service readiness
 
-### S1 · Evidence-driven setup and recovery · active
+### S1 · Evidence-driven setup and recovery · unverified
 
-- [ ] S1.1 · active · Define capability evidence, expiry, five states and invalidation dependencies
+- [ ] S1.1 · unverified · Define capability evidence, expiry, five states and invalidation dependencies
 - [ ] S1.2 · blocked · Prove boot, session, helper and transport checks independently
 - [ ] S1.3 · blocked · Validate Messages launch versus account and activation evidence per OS
 - [ ] S1.4 · blocked · Test effective file access and sender-specific Apple Events grants
@@ -99,10 +120,10 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] N1.3 · blocked · Verify CLI and Rune parity, disconnect survival and secure reopen
 - [ ] N1.4 · blocked · Qualify locked-start behavior and consented reauthentication without reset
 
-### R1 · Rune shell · active
+### R1 · Rune shell · unverified
 
-- [ ] R1.1 · active · Qualify a shared pinned native revision and locked build graph
-- [ ] R1.2 · active · Render onboarding, refusal, resume and genuine UI handoff states
+- [ ] R1.1 · unverified · Qualify a shared pinned native revision and locked build graph
+- [ ] R1.2 · blocked · Render onboarding, refusal, resume and genuine UI handoff states
 - [ ] R1.3 · blocked · Bind main window, tray and diagnostics to independent readiness facts
 - [ ] R1.4 · blocked · Implement restart-aware settings and accessible keyboard navigation
 - [ ] R1.5 · blocked · Exercise scripted trees, screenshots and interaction failures
@@ -118,9 +139,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] M1.6 · blocked · Stage attachments both ways with quotas, hash checks and expiry
 - [ ] M1.7 · blocked · Verify consented end-to-end send, receive and recipient confirmation
 
-### C1 · Developer access · active
+### C1 · Developer access · unverified
 
-- [ ] C1.1 · active · Freeze management CLI, exit semantics and JSON schemas
+- [ ] C1.1 · unverified · Freeze management CLI, exit semantics and JSON schemas
 - [ ] C1.2 · blocked · Compare shim output, stderr, exit and interrupt behavior to the pin
 - [ ] C1.3 · blocked · Exercise persistent RPC, backpressure and revoked clients
 - [ ] C1.4 · blocked · Validate OpenClaw and Hermes separately with synthetic fixtures
@@ -142,13 +163,13 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] T1.4 · blocked · Observe unassisted fresh users on each candidate package
 - [ ] T1.5 · blocked · Publish only passing platform cells and explicit exclusions
 
-### D1 · Distribution · active
+### D1 · Distribution · unverified
 
 - [ ] D1.1 · blocked · Review component licenses, corresponding source, SBOM and signatures
 - [ ] D1.2 · blocked · Validate Linux packages, update rollback and full removal
 - [ ] D1.3 · blocked · Validate Windows installer, update rollback and full removal
 - [ ] D1.4 · blocked · Test private reporting, branch protection and public-history scan
-- [ ] D1.5 · active · Obtain explicit publication approval and verify public content and CI
+- [ ] D1.5 · unverified · Obtain explicit publication approval and verify public content and CI
 - [ ] D1.6 · blocked · Approve release candidate and verify signed assets from clean machines
 
 ### A1 · FaceTime Audio to your agents · deferred
@@ -179,3 +200,10 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · P0.5 — Verified PDF, roadmap and source parity, including A1.1–A1.5 for FaceTime Audio to personal agents. Remote checks await publication approval.
 - 2026-12-19 · G1.6 — Approved public planning and isolated non-Apple work. Keep the no-Mac goal; do not ship an Apple provisioning path.
 - 2026-12-19 · P0.6 — Claimed the source preview, host probe, isolated Linux experiment and independent review.
+- 2026-12-19 · P0.6 — Verified the public planning tree and tightened progress checks.
+- 2026-12-19 · E1.4 — Corrected the shutdown fault test to prove request receipt before the timeout.
+- 2026-12-19 · C1.1 — Integrated the read-only status and doctor commands with a strict argument allowlist.
+- 2026-12-19 · S1.1 — Made evidence private and bounded reads by observation, expiry and session.
+- 2026-12-19 · R1.1 — Built the native Rune diagnostics with a separate QA feature and no default UI dependency.
+- 2026-12-19 · D1.5 — Prepared a sanitized source candidate and retained independent review before push.
+- 2026-12-19 · E1.2 — Recorded Linux display continuity and kept the full lifecycle gate open.

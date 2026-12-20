@@ -17,7 +17,8 @@ with tempfile.TemporaryDirectory() as d:
         p=Path(d,f);p.parent.mkdir(exist_ok=True);p.write_text(t);git('add',f)
     log='agents/WORKLOG.md'; board='agents/BOARD.md'; readme='README.md'
     key='2026-01-01 · P0.1';line='- '+key+' — Started.\n'
-    item='### P0 · Test · active\n- [ ] P0.1 · active · Test\n## Progress\n'
+    sibling='- [ ] P0.2 · ready · Other\n'
+    item='### P0 · Test · active\n- [ ] P0.1 · active · Test\n'+sibling+'## Progress\n'
     entry='## '+key+' · editor · main · active\n- Work: Checked.\n- Evidence: Fixture.\n- Blockers: None.\n- Next: Review.\n'
     stage(readme,item+line);stage(board,'P0.1 editor main active next test\n');stage(log,entry);expect(True);git('commit','-qm','root')
     stage('sample.md','change'); expect(False)
@@ -25,8 +26,18 @@ with tempfile.TemporaryDirectory() as d:
     stage(log,'rewrite\n'+entry);expect(False)
     stage(log,entry+entry.replace('Evidence:', 'Missing:'));expect(False)
     stage(log,entry+entry.replace('P0.1','P0.2'));expect(False)
+    stage(log,entry+entry);expect(True)
+    updated=item+line+line.replace('Started','Checked')
+    stage(readme,updated.replace(sibling,''));expect(False)
+    stage(readme,updated.replace('Test · active','Test · unknown'));expect(False)
+    stage(readme,updated.replace(sibling,sibling+'- [?] P0.3 · ready · Extra\n'));expect(False)
+    stage(readme,'- [Guide](guide.md)\n## Live roadmap\n'+updated);expect(True)
+    stage(readme,updated);stage(board,'P0.10 editor\n');expect(False)
+    stage(board,'P0.1 / P0.2 · editor\n')
+    stage(log,entry+'junk\n'+entry);expect(False)
+    stage(log,entry+entry+'junk\n');expect(False)
     stage(log,entry+entry);expect(True);git('commit','-qm','valid');expect(True,'0'*40,'HEAD')
     stage('sample.md','unlogged');git('commit','-qm','invalid')
     stage(board,'P0.1 editor main active next test again\n');stage(log,entry*3);stage(readme,item+line+line.replace('Started','Checked')+line.replace('Started','Retest'));git('commit','-qm','complete again')
     expect(False,'HEAD~2','HEAD');expect(True,'HEAD~1','HEAD')
-    print('PASS: root, index, required files, append-only, field, key, range and hidden bad commit')
+    print('PASS: root, index, required files, roadmap, board, append-only, fields, key, range and hidden bad commit')

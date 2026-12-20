@@ -5,13 +5,13 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 - P0.1 / P0.2 · Planning editor · main · governance, reference, research lock · complete. No software built.
 - P0.3 / P0.4 · Planning editor · main · docs, evidence, ROADMAP.md and studies · source and visual checks complete. G1, S1, N1 and A1 boundaries recorded.
 - P0.5 · Planning editor · main · review and evidence/REVIEW.md · complete. All A1 items remain deferred; no call-control or audio access tested.
-- G1.6 / E1.1 / E1.2 / E1.4 · Integrator · main · lab & evidence · prepare a disposable Linux guest and verify lifecycle; never use an existing VM. Windows is separate.
-- P0.6 / D1.5 · Integrator · main · governance and source preview · verify history, CI and anonymous readback. No installer or Apple guest.
-- H1.1 / R1.1 / C1.1 · Integrator · main · Cargo, src/lib.rs, src/main.rs, docs · integrate small read-only host probes and Rune only after tests. Recheck actual build.
+- G1.6 / E1.1 / E1.2 / E1.4 · Integrator · main · evidence/LAB.md · Linux lab only; next use a clean host and real manager. No Windows equivalence.
+- P0.6 / G1.5 / D1.5 · Integrator · main · source preview · planning workflow verified, release and mark clearance separate. Verify new remote SHA and all jobs.
+- H1.1 / L1.1 / S1.1 / R1.1 / R1.2 / C1.1 · Integrator · main · Cargo, src, tests and evidence · preview only. Next: a single owner in a private lab, no existing VM. No messaging authorization.
 
-## Isolated assignments
+## Assignment ledger
 
-Each claim starts from the recorded planning baseline plus this roster. No direct pushes. Review owners return a finding for the integrator to record. Code owners maintain their own local records before handoff. No other file overlaps except isolated progress records. All pending independent verification.
+The first fourteen assignments have handed off. B15 reviews the final candidate before publication. The integrator reconciles local records, reruns tests and is the only writer to main. No concurrent edits to shared records.
 
 - B01 · L1.1 · bb-01 · src/host.rs · KVM access probe.
 - B02 · S1.1 · bb-02 · src/evidence.rs · Evidence freshness and invalidation.
@@ -28,3 +28,5 @@ Each claim starts from the recorded planning baseline plus this roster. No direc
 - B13 · S1.1 · bb-13 · review · Stale evidence.
 - B14 · R1.3 · bb-14 · review · Desktop accessibility.
 - B15 · D1.5 · bb-15 · review · Independent source review.
+
+- E1.2 · Linux continuity observed; full protocol still open. E1.3 awaits a Windows 11 WHPX lab. Source-only preview; D1.6 not approved.

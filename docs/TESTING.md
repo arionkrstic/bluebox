@@ -1,8 +1,8 @@
 # The first experiment | Separate lifetimes
 
-**E1 is proposed, not executed.** It answers one question cheaply: can the user close every window and still have exactly one reachable runtime? This tests a genuine engineering dependency without needing macOS, a messaging account or rights to deploy an Apple guest.
+**Protocol and limits.** See [Linux observations](../evidence/LAB.md) for the partial exercise. Windows and clean-machine qualification are outstanding. It answers one question cheaply: can the user close every window and still have exactly one reachable runtime? This tests a genuine engineering dependency without needing macOS, a messaging account or rights to deploy an Apple guest.
 
-## Inputs and procedure after approval
+## Target procedure
 
 1. Use a clean Linux Mint x86-64 lab host with KVM available to the test user. Select a signed, redistributable minimal Linux image and a fixed QEMU package. Freeze image and executable hashes and verify provenance before starting. Use isolated SSD scratch, a disposable overlay, 2 vCPUs, 2,048 MiB, no external networking and private QMP and display endpoints. No access to a personal VM or its files.
 2. Have the fixture emit a boot nonce and incrementing counter once per second on a private serial channel. Record monotonic receive time outside the GUI. Negotiate QMP capabilities, verify acceleration and record process generation, guest allocation and boot identity. Reject a simulated or software-emulated pass.

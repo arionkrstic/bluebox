@@ -60,3 +60,38 @@
 - Evidence: Structural baseline and full history checks passed; no code published yet. Each numbered assignment has an isolated branch and handoff.
 - Blockers: Real platform and remote gates still open.
 - Next: Scan reachable history, publish approved scope and inspect Actions.
+## 2026-12-19 · P0.6 · Integrator · main · done
+- Work: Verified the public planning tree and tightened progress checks.
+- Evidence: B05 reproduced missing-ID acceptance. New fixtures cover checkbox syntax, parent states, exact board IDs and log junk. GitHub Actions 50579807992 passed the original record job on 1790116.
+- Blockers: New host jobs require their own run.
+- Next: Verify the candidate by SHA after the independent gate.
+## 2026-12-19 · E1.4 · Integrator · main · done
+- Work: Corrected the shutdown fault test to prove request receipt before the timeout.
+- Evidence: B07, B09 and B10 separated lock custody from parent contention and silence from a lost completion. The initial shell guest timed out. A first descriptor handoff failed. The replacement guest confirmed the request, stayed alive for 60 seconds and rejected another admission.
+- Blockers: Not a product service, full restart or Windows test.
+- Next: Repeat with a real owner and independent guest generation before shipping.
+## 2026-12-19 · C1.1 · Integrator · main · paused
+- Work: Integrated the read-only status and doctor commands with a strict argument allowlist.
+- Evidence: B01, B03 and B06 contributed device, parser and black-box fixtures. All three original CLI assertions failed on the no-op binary. B12 requested exact doctor JSON and mutation refusal. The clean CLI suite now passes 10 tests including four subprocess cases.
+- Blockers: No management mutations, platform service or complete CLI contract.
+- Next: Add a private owner handshake before reporting anything beyond this build. Revert the preview as a unit if required.
+## 2026-12-19 · S1.1 · Integrator · main · paused
+- Work: Made evidence private and bounded reads by observation, expiry and session.
+- Evidence: B02 supplied validity checks. B13 identified the missing observation time. A future timestamp incorrectly passed until the lower bound was added. Three evidence tests now pass.
+- Blockers: Dependency wiring and live session invalidation remain open.
+- Next: Prove revocation propagation with a synthetic session before connecting a helper.
+## 2026-12-19 · R1.1 · Integrator · main · paused
+- Work: Built the native Rune diagnostics with a separate QA feature and no default UI dependency.
+- Evidence: B04 supplied the view, B11 isolated the tooling flag after snapshot startup failed, B14 flagged tight expanded height. Inspected expanded and collapsed output. Clean UI suite passed 12 tests, including the 10 CLI/core cases.
+- Blockers: No tray, full onboarding, packaged desktop or cross-platform qualification.
+- Next: Repeat keyboard and scaling checks against a packaged build. See evidence/HOST.md.
+## 2026-12-19 · D1.5 · Integrator · main · active
+- Work: Prepared a sanitized source candidate and retained independent review before push.
+- Evidence: B08 flagged unfinished claim labels. Replaced them before initial publication; checked reachable author metadata, file inventory and public README. No binary release or Windows proof claimed.
+- Blockers: Trademark review is separate from source publication. Final review and remote job results pending.
+- Next: Compare the released tree and CI head to the local revision.
+## 2026-12-19 · E1.2 · Integrator · main · paused
+- Work: Recorded Linux display continuity and kept the full lifecycle gate open.
+- Evidence: 602 contiguous heartbeats over 602.11 seconds with 20 RFB sessions, one abrupt exit and one boot. See evidence/LAB.md for trial identity, correction and limitations.
+- Blockers: Clean host, real owner restart, delayed-generation controls and Windows are outstanding.
+- Next: Repeat with the candidate owner on a clean Linux host. Do not infer messaging from a heartbeat.
