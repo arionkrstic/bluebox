@@ -1,3 +1,15 @@
+# Decisions | Machines first · December 22, 2026
+
+| ID | Decision | Revisit on |
+|---|---|---|
+| D07 | Host, guest, recipe, access and optional services are separate dimensions. Linux delivery is independent of Apple rights. | Require a working per-cell test before promoting support. |
+| D08 | Benchmark Nido first, use one engine per qualified path and keep Rune native. | A measured gap with a reproducible failing case. |
+| D09 | Local stdio MCP delegates to the same service as the CLI. Guest SSH is optional per machine and mandatory for the initial agent workspace. | An alternate channel proves equivalent identity, revocation and OS coverage. |
+| D10 | Small Linux is headless; Mint is a separate desktop recipe. Disks are finite and budgeted. | Measurements on a named image justify another preset. |
+| D11 | macOS host support is a core target. macOS guest creation, Messages and physical Mac pairing are separate decisions. | Exact license scope, hardware and session evidence. |
+
+The earlier Apple-specific decisions below apply to the **optional Apple integration**. Native Rune and MIT remain project-wide choices. D01 does not block general Linux or Windows provisioning. D02 concerns a remote physical messaging endpoint, not the local macOS app. No-Mac service access remains unresolved.
+
 # The distribution boundary
 
 US planning assessment, December 19, 2026. Review the actual terms accepted for the version, territory, acquisition and intended use with counsel. This is a release recommendation, not a legal opinion.

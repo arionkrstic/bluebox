@@ -9,7 +9,7 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 - P0.6 / G1.5 / D1.5 · Integrator · main · source preview · source tree 9e50149 and all three jobs verified. Mark review, installation and release remain separate.
 - H1.1 / L1.1 / S1.1 / R1.1 / R1.2 / C1.1 · Integrator · main · Cargo, src, tests and evidence · preview only. Next: a single owner in a private lab, no existing VM. No messaging authorization.
 
-- B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · review product overlap, host/guest boundaries and SSH grants; verify links, scope and guard.
+- B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · design handoff. No active implementation. Next: B2.2 using docs/TESTING.md on an approved disposable lab. Do not use a personal guest.
 
 ## Preview assignment ledger
 

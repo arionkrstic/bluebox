@@ -50,3 +50,41 @@
 [48] https://developer.apple.com/tutorials/data/documentation/appkit/nsrunningapplication/isfinishedlaunching.json — Apple • Running application
 [49] https://developer.apple.com/tutorials/data/documentation/callkit.json — Apple • CallKit overview
 [50] https://developer.apple.com/support/downloads/terms/apple-developer-program/Apple-Developer-Program-License-Agreement-English.pdf — Apple • Developer Program agreement, Live Assistance
+
+## Machine platform references · December 22, 2026
+
+See [comparison](COMPARISON.md) for exact repository revisions. These pages inform the design; they do not qualify an installed machine.
+
+[51] https://docs.kernel.org/virt/kvm/api.html — KVM API and VM creation
+
+[52] https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-processor — Microsoft processor properties and firmware indication
+
+[53] https://learn.microsoft.com/en-us/virtualization/api/hypervisor-platform/funcs/whvgetcapability — WHPX capability API; also see [7]
+
+[54] https://developer.apple.com/documentation/virtualization — Virtualization framework, validation and entitlements
+
+[55] https://developer.apple.com/documentation/virtualization/installing-macos-on-a-virtual-machine — Apple silicon restore requirements and persistent state
+
+[56] https://blog.linuxmint.com/?p=4981 — Mint 22.3 desktop requirements
+
+[57] https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements — Windows 11 and VM requirements
+
+[58] https://developer.apple.com/documentation/virtualization/using-icloud-with-macos-virtual-machines — Apple guest service constraints
+
+[59] https://modelcontextprotocol.io/specification/2025-11-25/basic/transports — MCP stdio transport reference, not a protocol pin
+
+[60] https://cloudinit.readthedocs.io/en/latest/reference/datasources/nocloud.html — NoCloud local provisioning
+
+[61] https://man.openbsd.org/ssh_config — SSH host verification and forwarding settings
+
+[62] https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse — Windows OpenSSH installation
+
+[63] https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac — Remote Login consent and users
+
+[64] https://www.qemu.org/docs/master/system/images.html — Disk image formats
+
+[65] https://www.debian.org/distrib/ — Debian downloads and cloud images
+
+[66] https://www.microsoft.com/en-us/software-download/windows11 — Windows media and architecture
+
+[67] https://www.qemu.org/docs/master/system/introduction.html — QEMU accelerators and architectures

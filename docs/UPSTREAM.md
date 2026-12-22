@@ -1,11 +1,11 @@
 # Reuse decisions
 
-Build a narrow owner for the runtime, not a new hypervisor, account protocol or general-purpose VM manager. Prefer existing maintained interfaces. Source availability is not blanket permission to copy, modify or distribute every asset.
+Review the [existing machine managers](COMPARISON.md) first. Build a narrow user experience and permission boundary, not a new hypervisor or account protocol. Prefer existing maintained interfaces. Source availability is not blanket permission to copy, modify or distribute every asset.
 
 | Project | Use or study | What Bluebox must own |
 |---|---|---|
 | QEMU + KVM / WHPX | Reuse the emulator, QMP, sparse image tools and detachable display facilities. Negotiate commands at runtime.[7][8][9] | State transitions, safe defaults, display authorization, compatibility and recovery. Do not import a private launcher. |
-| libvirt | Strong Linux alternative: session domains and lifecycle management. Benchmark against direct control.[12] | Direct QMP is the first experiment for a shared Windows/Linux model. Switch Linux to libvirt if lifecycle safety clearly improves without extra setup. Never run two owners. |
+| libvirt | Strong Linux alternative: session domains and lifecycle management. Benchmark against direct control.[12] | Compare direct QMP against Nido first. Switch Linux to libvirt if lifecycle safety clearly improves without extra setup. Never run two owners. |
 | VirtualBuddy / UTM | Study restore progress, removable viewers and VM bundles. They are Apple-platform applications, not drop-in PC backends.[27][28] | A small native state model, not a full virtual hardware editor. |
 | Tart / OSX-KVM | Study disposable image management and compatibility failures. Tart's reviewed release uses a future-conversion license. Do not treat it as permissively licensed today. No imported boot assets or recipes.[34][29] | Separate rights, provenance and compatibility decisions for every host and image. |
 | BlueBubbles / AirMessage | Learn from Mac server separation, permissions and feature tiers. Private API features are not an acceptable baseline. Neither removes the need for an eligible endpoint.[21][22] | Use imsg, not a second server, internet tunnel, account or push relay. |
@@ -15,7 +15,7 @@ Build a narrow owner for the runtime, not a new hypervisor, account protocol or 
 
 # Dependency lock and release rights
 
-**Research pins, not a qualified build.** See `docs/upstreams.json` and `docs/licenses/`. No dependency has been installed into a product. Never track a floating branch or allow a dependency update to change message authority.
+**Research pins, not a qualified build.** See `docs/upstreams.json` and `docs/licenses/`. The preview uses the Rune pin. No new VM engine or messaging payload is bundled. Never track a floating branch or allow a dependency update to change message authority.
 
 ## Rune
 

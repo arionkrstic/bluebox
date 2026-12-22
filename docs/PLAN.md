@@ -1,23 +1,28 @@
-# Bluebox | Product and engineering review
+# Bluebox | A local computer for a task
 
-**Headless first.** A service, not a window, owns every check. Do not automate sign-in. Open the genuine interface only when needed; return automatically when verifiable. An unknown activation stays unknown.
+**Decision: make a machine the product, not a side effect of enabling Messages.** Install one native utility on Linux, macOS or Windows. Choose a system, give it a name and press **Create**. Open its desktop yourself or let a specific agent work inside it. No Bluebox account, hosted relay, AI subscription or terminal required. This is a plan, not a release announcement.
 
-**Decision requested: keep the no-Mac objective, but authorize only a non-Apple test fixture next.** Do not release a macOS provisioning path for ordinary PCs on the evidence available. We can find out whether the proposed runtime is small, reliable and easy to close without ever touching an Apple account.
+## What an ordinary user should be able to do
 
-## Three findings change the plan
+| Need | Default experience | Proof of success |
+|---|---|---|
+| A small machine for an agent | Choose **Linux Small**, a storage location and an access duration. Start headless. | A bounded command succeeds as a standard guest user. The same request cannot touch a second VM. |
+| An actual desktop | Choose **Mint Xfce** or **Windows 11** and open the viewer when requested. | Reopen after quitting Bluebox; the same saved document survives a guest restart. No agent access by default. |
+| A Mac for development | On an eligible Mac choose a compatible restore image. | Install and reboot with stable platform state. No claim about Apple services. |
+| Repeated agent work | Approve a template and budget once. The agent can create, reuse and stop its own workspaces within that limit. | An interrupted request creates at most one machine. Revoke cuts access without silently erasing work. |
 
-**Rights come before setup.** The reviewed macOS licenses restrict both use on non-Apple computers and enabling it. Supplying a personal installer does not change the hardware condition. Even on eligible hardware, the virtual instance grant has purpose and service limits. A working boot is not a distribution right.[1][2][3]
+## Why build it?
 
-**The runtime can be separated from its windows.** A reference Linux installation runs a supervised QEMU process, a bridge and a detachable viewer. A passive sample confirmed 2,048 MiB guest allocation. It did not establish message delivery, cold-start reliability or a Windows memory floor.
+Much already exists. [Nido and App Sandbox](COMPARISON.md) are serious alternatives. Do not compete by adding more switches. Test whether Bluebox can remove manual setup, explain the exact blocker, protect a personal desktop from an agent and let the user see what is consuming space. Reuse a lifecycle engine if it passes. If an existing product meets the whole need, prefer it or contribute upstream rather than maintaining a duplicate.
 
-**A single sign-in cannot be promised.** Apple activation, database access and permission to control Messages are different gates. An imsg process can answer RPC while its database is unreadable. A missing permission should name the action, not trigger a VM reboot.[5][17][18]
+## First useful release
 
-## Product boundary
+One packaged host, one reliable Linux recipe, a personal and an agent path through the same service, clear storage limits and clean removal. Start on Mint/Ubuntu x86-64. Bring up Windows and Apple silicon hosts independently against the same Linux contract. Desktop recipes and guest-specific extensions ship per tested combination. See [matrix](PLATFORMS.md), [acceptance](TESTING.md) and [order](../ROADMAP.md).
 
-| Keep | Do not promise |
-|---|---|
-| Windows 11 and Linux x86-64 as independent host targets; tray first, native Rust and Rune | A supported OS matrix, verified installer or low-memory Windows guest today |
-| Local CLI, explicit agent grants, imsg in the macOS session | A new chat client, hosted relay, account service or automatic approval of Apple prompts |
-| A separate decision on a physical Mac helper if the central route stays blocked | A quiet switch to requiring a Mac, pooled cloud VMs or a download-your-own workaround |
+Do not build a hypervisor, cloud scheduler, remote fleet dashboard, general plugin marketplace or in-app chat client. Keep the Rust package and native Rune UI. A new distribution should normally add data and tests, not a new service. Ship no additional engine until a measured incompatibility requires it.
 
-**Read this as a proposal.** Only the reference observations, source inspection and repository checks are results. All budgets and test counts are proposed gates. The last sections reproduce the live checklist at a specific revision and link the primary sources.
+## Preserved scope
+
+A managed iMessage environment remains an optional, independently gated use case. It is not how Bluebox decides whether an ordinary VM is ready. Keep the original no-Mac research objective visible without selling it as available. FaceTime Audio stays deferred. Personal communications machines are never the default agent sandbox. No previous guest, device or identity is imported.
+
+**Today:** only read-only diagnostic commands and a Rune preview exist. The earlier disposable Linux test separated viewer and guest lifetimes; it did not qualify provisioning, SSH or agent control. [Evidence](../evidence/LAB.md) · [Live status](../README.md#live-roadmap)

@@ -1,6 +1,26 @@
-# Rune interface and interaction model
+# Rune | The machine list is home
 
-**A status window first.** One quiet title bar, a status symbol plus text, a short consequence and the next useful action. No chat previews, device dashboard or live statistics. Show connection and actual message proof separately. The tray menu opens Bluebox, starts or stops, restarts with confirmation, opens macOS, opens settings and quits the manager without stopping the runtime.
+**Personal first.** Empty state: “Create a computer for a task.” One **New machine** action. Returning users see one compact row per machine with its name, purpose, state and next action. Keep inactive machines quiet. No graphs, command transcript or security settings on the home screen. A machine with a lease shows who has access and until when.
+
+```text
+Bluebox                                      + New
+
+Build box        Linux · Agent until 14:30   Manage
+Mint desk        Desktop ready                Open
+Windows test     Stopped                     Start
+```
+
+Illustrative layout, not a screenshot. **New** opens a short system picker, then a review sheet with the suggested size and drive. Show memory, on-disk cost and cap in different rows. Hide CPU, media details, firmware, network and display settings until requested. No hypervisor selector by default. A final confirmation for an agent names the exact authority and expiration; **Revoke now** remains visible.
+
+| State | Primary copy | Action |
+|---|---|---|
+| Confirmed firmware block | “Enable SVM Mode in UEFI, then restart. Your setup is saved.” | View steps |
+| Unknown cause | “Hardware acceleration isn't available. We couldn't confirm why.” | Review checks |
+| Volume missing | “Reconnect the drive holding Mint desk. Your machine hasn't moved.” | Check again |
+| Pairing pending | “Windows is running. Agent access is off.” | Pair SSH |
+| Uncertain stop | “Still waiting for the machine to shut down. No replacement started.” | Inspect |
+
+Tray or Mac menu bar: open, choose machine, start, stop, restart, open display, manage access, settings, quit manager. Show target name before disruptive actions. Closing windows releases only their own viewer. A stopped machine can keep its files. Offer cancel and keyboard access on every setup screen. Test VoiceOver and menu-bar recovery on macOS in addition to the Windows and Linux checks.
 
 ## Native implementation plan
 
@@ -15,4 +35,4 @@ Use a plain Rust state snapshot and keyed `view` returning Rune elements. Derive
 
 ## Sign-in is a trust boundary
 
-Start with a separate native viewer, never a simulated login. A future embedded display must prove origin, exclusive focus, no overlay injection, no shared clipboard and zero retained pixels. Isolate the viewer from messages and suspend automation. Advance on verified state changes without a completion button. Close an onboarding lease automatically only on positive evidence and safe input release; an explicit viewer stays open. Never rely on screen recognition of account state. The HTML studies are design artifacts, not application UI.
+Start with a separate native viewer, never a simulated login. A future embedded display must prove origin, exclusive focus, no overlay injection, no shared clipboard and zero retained pixels. Isolate the viewer from messages and suspend automation. Advance on verified state changes without a completion button. Close an onboarding lease automatically only on positive evidence and safe input release; an explicit viewer stays open. Never rely on screen recognition of account state. The [earlier Messages HTML studies](Bluebox-studies.html) are design artifacts, not application UI.

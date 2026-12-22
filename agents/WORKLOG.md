@@ -115,3 +115,8 @@
 - Evidence: Started from the clean diagnostic preview b3220ab. No guest operations or product changes.
 - Blockers: No new platform is qualified by design work.
 - Next: Compare existing products, write the capability matrix and audit dependencies against the checklist.
+## 2026-12-22 · B2.1 · Integrator · docs/modular-machines · done
+- Work: Replanned the desktop, CLI and local service around per-machine profiles, SSH access through a local MCP interface, storage and platform-specific setup. Kept Messages optional.
+- Evidence: Reviewed five upstream projects, including Nido source. Checked the expanded 134-item roadmap against the 91 prior IDs. See evidence/REPLAN.md and docs/TESTING.md. No product code changed.
+- Blockers: Nido integration, Windows and macOS qualification, guest isolation and small-memory performance remain untested. Contributor instructions unchanged; an optional edit timed out.
+- Next: B2.2, compare Nido with direct QEMU in an approved Linux fixture. If both fail, publish the failing case before adding code. Revert planning decisions with a logged change, never by removing historical IDs.

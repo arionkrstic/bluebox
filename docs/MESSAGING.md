@@ -1,3 +1,7 @@
+# Optional service | Messages
+
+Bind this module to one explicitly selected, eligible machine with a dedicated restricted helper. No implicit default guest, SSH command grant, required chat access during setup or automatic pairing of agent workspaces. Read [the machine contract](AGENT-ACCESS.md) separately. The management verbs below describe the earlier single-instance proposal; add explicit machine selection for new operations and preserve v1 diagnostic semantics.
+
 # Developer interface | Two contracts
 
 **Management** is Bluebox-owned. Proposed verbs: `status`, `start`, `stop`, `restart`, `open`, `doctor`, `config`, `update`. A passive status query never starts a guest, opens a database or changes settings. `open` requests the display. Doctor lists checks and asks before active ones. Separate reads from mutations in config and update. Report a versioned JSON envelope with phase, evidence time, capability reasons, operation ID and pending changes. Exit 0 for a completed query, even if the runtime is stopped. Document denial, unavailability and ambiguous operation exits separately.

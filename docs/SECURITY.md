@@ -1,3 +1,11 @@
+# Machine security | Default deny
+
+Treat every image, guest, tool result and imported file as untrusted. Trust a reviewed, updated driver and the host OS; do not claim a malware-analysis sandbox. Run under a standard user with a minimal device set. Default off: clipboard, drag/drop, shared folders, LAN bridging, USB, GPU passthrough, host secrets and SSH forwarding. A separate OS identity is necessary when the agent itself cannot be trusted on the host.
+
+Enforce the [access contract](AGENT-ACCESS.md) in the owner, not the UI. Verify local peer and enrolled capability on every action. Audit decision, opaque IDs, resource charge, result class and duration only; no command bodies, stdout, account names, host paths or key material. Provide a redacted preview before export. Protect private key handles through platform key storage. Require signed, versioned recipes; verify image and driver provenance before execution. Contain archive extraction and reject path escapes. No telemetry or public listeners by default.
+
+An unrestricted guest shell is not a safe way to expose a personal Messages session. Separate workloads. The remaining controls cover the optional messaging module.
+
 # Security and privacy model
 
 **Trust ends at the endpoint.** Apple transport protection does not protect plaintext once Messages, the helper or an authorized client can read it. The local OS and administrator remain trusted. Do not claim isolation from a compromised host or another process already able to inspect the same account.

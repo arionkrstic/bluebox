@@ -1,16 +1,22 @@
-# Delivery order and decision gates
+# Delivery order | One complete path before more combinations
 
-The [README](README.md) alone owns live checkboxes. This page describes what unlocks each phase. A planned milestone is not authorization to perform it.
+Use the [README](README.md#live-roadmap) for current status. This is the dependency and acceptance guide. No roadmap item grants access to a host, guest, account or license.
 
-| Sequence | Entry and exit criteria |
-|---|---|
-| P0 → G1 | Review design, privacy, provenance, platform matrix and non-Apple experiment. Approve research scope separately from publication and service use. |
-| G1.6 → E1 | With fixture approval only, run the isolated Linux lifetime experiment. Repeat independently on Windows. Choose a lifecycle driver on evidence. This branch need not wait for a macOS distribution grant. |
-| E1 → H1 → L1 / W1 | Define owner, control events, settings and grant contracts. Qualify each OS and CPU family separately. Never infer Windows support from KVM. |
-| H1 → S1 / N1 / R1 | Freeze capability semantics before UI polish. Build synthetic readiness fixtures, a native Rune shell and private headless lease tests. Require automatic advancement, specific recovery and no simulated guest input. |
-| G1 + platform + S1 → V1 | Proceed only on an approved route. Validate real identity, rights, setup, permissions, display and pairing. If authorization fails, ship no restricted path. A physical endpoint would need a separate approved plan. |
-| V1 + S1 → M1 → C1 | Establish read-only operation first, then monitoring and verified consented sends. Validate files, replay, unknown outcomes and agent-specific compatibility before advertising a shim. |
-| H1 onward → F1 → T1 → D1 | Inject failures throughout. Require shipped-build recovery, privacy, long-running and novice evidence. Obtain explicit public release approval after source and license review. |
+| Order | Depends on | Exit evidence |
+|---|---|---|
+| 1 · Reuse decision (B2, E1) | Existing P0 research and Linux lab evidence | Run [the comparison](docs/TESTING.md) on a disposable Linux host. Record the smallest path that passes, or stop and propose an upstream fix. E1.5 decides per platform. No second permanent backend by default. |
+| 2 · Preflight and ownership (K2, H1, L1, S1) | Schemas and negative fixtures can start now. Live owner uses the selected engine. | A real service reports exact blockers, persists operation identity and survives window loss or a conflicting launch without duplicating a writer. |
+| 3 · First working machine (P2, U2, N1, R1, C1) | Linux acceleration, pool reservations and owner | An ordinary user can create, reopen, stop and remove one headless Linux machine without terminal steps. GUI and CLI agree after failure and restart. |
+| 4 · Agent workspace (J2) | Trusted SSH bootstrap, identity and budget policy | A preapproved agent creates its own machine through MCP, runs a bounded task and releases it. Another agent cannot discover it; revocation works live. |
+| 5 · Expansion (W1, Y2, U2, Z2) | Reuse the same contracts and fixtures, not Linux assumptions | Qualify Linux guests independently on Windows and Mac. In parallel validate Mint and Windows desktops on eligible hosts. Mac restore needs the separate G1 review. Publish each exact matrix cell separately. |
+| 6 · Release per cell (F1, T1, D1) | Applicable functional, license and package gates | Repeat clean install, failure, update, removal and novice tests. Publish only tested capabilities. A failed optional integration does not block unrelated releases. |
+
+## What is independent
+
+- K2 diagnostics, H1 operation schemas and native host packaging investigations can proceed without a real guest. J2 policy fixtures can precede SSH; they cannot prove SSH. Windows and Mac may run in parallel when hardware is available.
+- S1.1, S1.2 and S1.6–7 apply generally. S1.3–5 and C1.2–5 are service-specific where they refer to Messages. C1.1 preserves the old read-only syntax while adding explicit machine selection.
+- G1.2–4 are specific to restricted Apple routes. V1 and M1 require a permitted endpoint, independent session and permission proof, and separate test consent. G1.5 and ordinary license review still apply to distribution. The earlier G1.6 approval is not blanket authorization for new experiments.
+- P0 and earlier evidence remain historical. X1 is later scope. The [machine access contract](docs/AGENT-ACCESS.md) is separate from the [messaging contract](docs/MESSAGING.md).
 
 ## FaceTime Audio to your agents · A1
 

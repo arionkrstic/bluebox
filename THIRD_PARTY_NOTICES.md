@@ -1,6 +1,6 @@
 # Third-party notices and candidate dependencies
 
-MIT covers original Bluebox work only. No firmware, operating system, guest, bootloader, runtime binary or upstream source is bundled. Cargo.lock selects the optional Rune dependency. The imsg manifest remains a research lock, not a verified install.
+MIT covers original Bluebox work only. [Compared projects](docs/COMPARISON.md) are references, not dependencies. No firmware, operating system, guest, bootloader, runtime binary or upstream source is bundled. Cargo.lock selects the optional Rune dependency. The imsg manifest remains a research lock, not a verified install.
 
 - Rune — Anomaly, MIT. [Upstream license](docs/licenses/rune.txt). Review its third-party notices, assets and locked transitive tree before packaging.
 - imsg — Peter Steinberger, MIT. [Upstream license](docs/licenses/imsg.txt). Preserve this notice with any distributed portion. Audit the Swift dependencies, resources, library and artifact provenance separately.

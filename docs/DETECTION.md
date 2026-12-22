@@ -1,3 +1,9 @@
+# Machine readiness precedes optional services
+
+Read [host evidence](PLATFORMS.md) before downloading. Machine facts are keyed by ID, driver epoch and boot identity. Require live process and control handshake for **Running**; a new guest boot signal for **Booted**; interactive session proof for **Desktop ready**; pinned identity and a fresh command for **SSH ready**; an active scoped grant as well for **Agent ready**. These branches are independent. Revoke affects access immediately, not desktop state. A viewer is never a probe for account activation.
+
+On conflict or sleep, invalidate dependent facts, request a fresh snapshot and show the affected action only. Reuse the preview's evidence type, not a second status tree per OS. The rest of this document specifies **optional Messages enrollment**, not ordinary VM setup.
+
 # Onboarding | Advance on evidence
 
 One reducer consumes versioned observations from the runtime and the helper. Store the observation, source, endpoint epoch, expiry and next safe action. A signal wakes the reducer; only a fresh postcondition advances it. Host and guest interfaces below are research candidates, not tested capabilities.
