@@ -44,6 +44,10 @@ Open the downloaded HTML study offline to inspect the proposed states. It is not
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
 
+### B2 · Modular machines · active
+
+- [ ] B2.1 · active · Replan local machines, host support and delegated access
+
 ### P0 · Research and review · done
 
 - [x] P0.1 · done · Establish an independent tree, policy, checks and notices
@@ -210,3 +214,4 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · D1.5 — Published the independently reviewed diagnostic source and verified the public tree and all three hosted jobs.
 - 2026-12-19 · D1.4 — Claimed repository enforcement and private reporting checks.
 - 2026-12-19 · D1.4 — Enabled private security reporting and required all three checks on main, including for administrators.
+- 2026-12-22 · B2.1 — Claimed the multi-host, multi-guest redesign and comparison with existing tools.

@@ -9,9 +9,11 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 - P0.6 / G1.5 / D1.5 · Integrator · main · source preview · source tree 9e50149 and all three jobs verified. Mark review, installation and release remain separate.
 - H1.1 / L1.1 / S1.1 / R1.1 / R1.2 / C1.1 · Integrator · main · Cargo, src, tests and evidence · preview only. Next: a single owner in a private lab, no existing VM. No messaging authorization.
 
-## Assignment ledger
+- B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · review product overlap, host/guest boundaries and SSH grants; verify links, scope and guard.
 
-All 15 assignments closed. B15 approved the exact source tree only. See the D1.5 record and [host evidence](../evidence/HOST.md). No active claims. Future work uses a short branch, the progress hook and verified GitHub checks.
+## Preview assignment ledger
+
+All 15 assignments closed. B15 approved the exact source tree only. See the D1.5 record and [host evidence](../evidence/HOST.md). No remaining preview claims. Future work uses a short branch, the progress hook and verified GitHub checks.
 
 - B01 · L1.1 · bb-01 · src/host.rs · KVM access probe.
 - B02 · S1.1 · bb-02 · src/evidence.rs · Evidence freshness and invalidation.

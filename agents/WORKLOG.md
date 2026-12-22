@@ -110,3 +110,8 @@
 - Evidence: Read back strict checks, no force pushes or deletions, and reporting enabled. Verified six isolated writer indexes against the progress guard after clearing a temporary review index override. Nine review assignments included the final source gate. B07 and B10 left clean-host reproduction and service ownership open; see evidence/LAB.md.
 - Blockers: Reporting delivery has not been exercised. The guard checks structure, not accuracy or the integrity of proposed workflow edits.
 - Next: Verify the checked branch and main by revision. Before release, arrange an authorized private channel test and confirm receipt; report configuration drift privately.
+## 2026-12-22 · B2.1 · Integrator · docs/modular-machines · active
+- Work: Claimed the multi-host, multi-guest redesign and comparison with existing tools.
+- Evidence: Started from the clean diagnostic preview b3220ab. No guest operations or product changes.
+- Blockers: No new platform is qualified by design work.
+- Next: Compare existing products, write the capability matrix and audit dependencies against the checklist.
