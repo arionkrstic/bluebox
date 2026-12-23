@@ -15,7 +15,7 @@
 - **Personal agents.** Let an approved agent guide setup with local MCP, never a shell or Apple credentials.
 - **[FaceTime Audio and Video](docs/CALLS.md).** Talk to an agent and optionally show it something. Camera off means no new video to the model. A supported FaceTime media path is not established.
 
-**[Four-tab design study](docs/Bluebox-Workspace.html)** · Open offline for the proposed desktop layout with illustrative data. It does not connect to the Rust executable.
+**[Four-tab resource study](docs/Bluebox-Resources.html)** · Open offline for the proposed desktop layout with illustrative data. It does not connect to the Rust executable.
 
 ## Try the preview
 
@@ -54,6 +54,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.4 · done · Explore a full desktop window, tab navigation and quick status in an offline design study
 - [x] Q3.5 · done · Verify the four-tab workspace study, viewer teardown and sample resource graphs
 - [x] Q3.6 · done · Draw and check two cube lettering studies
+- [x] Q3.7 · done · Verify a resource-first Info tab and box logo studies
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -332,3 +333,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-23 · Q3.5 — Verified [four-tab interactions](evidence/WORKSPACE.md), illustrated display teardown, sample charts and four logo options. No native changes.
 - 2026-12-23 · Q3.6 — Claimed a three-face cube lettering study.
 - 2026-12-23 · Q3.6 — Added [Folded B](docs/marks/Folded-B.svg) and [Double B](docs/marks/Double-B.svg) as standalone logo candidates.
+- 2026-12-23 · Q3.7 — Claimed a standalone monitor and box mark study.
+- 2026-12-23 · Q3.7 — Verified [paired resource history](evidence/RESOURCES.md), spike navigation and six box studies using illustrative data.

@@ -56,3 +56,7 @@ Integrator · docs/Bluebox-Workspace.html, design notes, tests and records. Q3.4
 ## Q3.6 · Cube lettering · design/desktop-window · closed
 
 Integrator · docs/marks, design records. Base ba4f359. Compare a folded B and repeated B with lowercase outlines on the right. Verified both standalone vectors (evidence/MARKS.md). Next: choose a mark before changing the app.
+
+## Q3.7 · Resource monitor and box marks · design/desktop-window · closed
+
+Integrator · docs/Bluebox-Resources.html, design notes, evidence and records. Base 93513ea. Passed paired sample history, spike grouping, expansion and mark checks (evidence/RESOURCES.md). Next: qualify attribution separately before native telemetry. No host, runtime or guest access.

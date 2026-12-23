@@ -2,14 +2,20 @@
 
 ## Main window · current design direction
 
-Open [the four-tab study](Bluebox-Workspace.html) locally. It is a standalone drawing and interaction reference, not a webview to ship. Keep the native Rust app small. No bottom strip, guest thumbnails, message previews or perpetual UI animations. Use a short tab bar, visible names for the four destinations and labeled icons with hover and keyboard hints for secondary actions.
+Open [the resource study](Bluebox-Resources.html) locally. The [previous layout](Bluebox-Workspace.html) remains available for comparison. It is a standalone drawing and interaction reference, not a webview to ship. Keep the native Rust app small. No bottom strip, guest thumbnails, message previews or perpetual UI animations. Use a short tab bar, visible names for the four destinations and labeled icons with hover and keyboard hints for secondary actions.
 
 - **Display:** only the guest surface, fit and focus actions in the header. Require a local native surface, not VNC. No transport has qualified yet. On tab exit, minimize, sleep or lost authority, release input, stop frame delivery, cancel repaint work, discard buffers and tear down the display lease. Never stop the communications service as a side effect. On return require a fresh authorized frame. Prove zero hidden frame delivery and idle wakeups from the viewer on each platform; hiding a widget is insufficient.
-- **Info:** draw bounded CPU, resident memory and disk I/O history only here. Label the scope and observation window, keep unknown values distinct from zero and never extrapolate missing samples. Separate health from communication readiness. Reveal identifiers and port numbers on hover or keyboard focus; copy only on explicit action. The arrow opens the matching group in Settings.
+- **Info:** draw CPU, resident memory, disk I/O and network history only here. Show the application and its VM together against a muted system total, not a stacked sum. Keep machine details compact. A chart expands inside Info; Escape returns. Label the scope and observation window, keep unknown values distinct from zero and never extrapolate missing samples. Separate health from communication readiness. Reveal identifiers and port numbers on hover or keyboard focus; copy only on explicit action. The arrow opens the matching group in Settings.
 - **Settings:** separate immediate preferences from pending restart changes. Validate ports and confirm restart. Model and serial selectors here are illustrative fixtures only, not permission to alter an enrolled identity.
 - **Agents:** deny by default. Keep runtime control, diagnostics, monitoring, replies, call audio and camera separate. Scope and expire each grant. The study can only review and clear drafts. It grants nothing.
 
-Select the wordmark to compare Relay, Fold, Echo and Current. The [browser checks](../evidence/WORKSPACE.md) do not measure native resource use.
+Select the wordmark to compare Parcel, Lift, Post, Portal, Inbox and Overlap. These are proposed box silhouettes, not an installed identity.
+
+### Measurement and retention target
+
+Use host-wide units and the same interval for both lines. Include the runtime once, not guest counters added to its host process. CPU is a share of total capacity. Avoid double-counting shared memory; disk reads + writes and received + sent bytes are rates. Avoid counting the same traffic at a tunnel and physical interface. If attribution cannot be established, report unavailable rather than substitute system totals. No payloads, addresses, titles or message history in samples.
+
+Keep second samples for 15 minutes, then use a fixed week of minute means with a per-minute application peak, its second offset and the host reading at that instant. Preserve gaps and coverage explicitly in a native implementation. Hover shows local time and both series. An event is a contiguous run of threshold-exceeding buckets, not an inferred cause. The weekly chart labels one peak per two-hour bin but retains all event navigation. See [simulation checks and limits](../evidence/RESOURCES.md).
 
 ## Compact status surface · existing native preview
 

@@ -200,3 +200,15 @@
 - Evidence: Checked path transforms, transparent margins and raster results on light and dark. See evidence/MARKS.md.
 - Blockers: None for artwork. Neither option is installed.
 - Next: Compare docs/marks/Folded-B.svg and docs/marks/Double-B.svg. The earlier workspace at ba4f359 remains unchanged.
+
+## 2026-12-23 · Q3.7 · Integrator · design/desktop-window · active
+- Work: Claim compact Info, paired plots, per-metric history and new letter-free box studies.
+- Evidence: Checked prior Info layout, current records and SSD-only history.
+- Blockers: Sample data only. No native telemetry or guest interaction in scope.
+- Next: Verify history bounds, timestamps, events and navigation in Linux Chromium.
+
+## 2026-12-23 · Q3.7 · Integrator · design/desktop-window · done
+- Work: Prioritize the four plots, distinguish runtime and system samples, inspect local timestamps, expand within Info, keep fixed-size histories and compare six letter-free marks.
+- Evidence: Fixed extra margins from old shared selectors and an overplotted week. Linux Chromium verified paired averages, peak samples, timer ownership, simulated ring wrap and interaction checks. See evidence/RESOURCES.md.
+- Blockers: No actual attribution, native viewer, disk persistence, service or guest verification. The sample thresholds are not operating limits.
+- Next: Open docs/Bluebox-Resources.html offline. Review the native measurement plan before integration. The previous docs/Bluebox-Workspace.html is unchanged.
