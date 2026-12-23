@@ -212,3 +212,15 @@
 - Evidence: Fixed extra margins from old shared selectors and an overplotted week. Linux Chromium verified paired averages, peak samples, timer ownership, simulated ring wrap and interaction checks. See evidence/RESOURCES.md.
 - Blockers: No actual attribution, native viewer, disk persistence, service or guest verification. The sample thresholds are not operating limits.
 - Next: Open docs/Bluebox-Resources.html offline. Review the native measurement plan before integration. The previous docs/Bluebox-Workspace.html is unchanged.
+
+## 2026-12-23 · Q3.8 · Design · design/box-wordmarks · active
+- Work: Compare a 3D box beside Bluebox with shapes built into the name.
+- Evidence: Base 632f182. Separate branch from the native integration.
+- Blockers: No selection yet; leave the installed identity alone.
+- Next: Render standalone outlines on light and dark backgrounds and check small sizes.
+
+## 2026-12-23 · Q3.8 · Design · design/box-wordmarks · done
+- Work: Draw four separate cubes and four inline options, using a shared set of custom letter outlines.
+- Evidence: Reworked the initial B and boosted dark-theme contrast on Channel. Verified geometry, alpha, sizes and archive contents on Linux. See evidence/WORDMARKS.md.
+- Blockers: None for the studies. No brand choice or native changes.
+- Next: Compare docs/marks/wordmarks/01-Courier.svg and 05-Facet.svg at header size. To discard, leave this design branch unmerged.

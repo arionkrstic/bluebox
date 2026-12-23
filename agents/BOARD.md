@@ -60,3 +60,7 @@ Integrator · docs/marks, design records. Base ba4f359. Compare a folded B and r
 ## Q3.7 · Resource monitor and box marks · design/desktop-window · closed
 
 Integrator · docs/Bluebox-Resources.html, design notes, evidence and records. Base 93513ea. Passed paired sample history, spike grouping, expansion and mark checks (evidence/RESOURCES.md). Next: qualify attribution separately before native telemetry. No host, runtime or guest access.
+
+## Q3.8 · Cube wordmarks · design/box-wordmarks · closed
+
+Design · docs/marks/wordmarks, evidence/WORDMARKS.md and project records. Base 632f182. Eight candidates rendered and checked in two color schemes. Next: select an identity before touching the application. No integration changes.

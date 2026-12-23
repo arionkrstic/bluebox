@@ -30,3 +30,4 @@
 - evidence/REVIEW.md → P0.5 document and mockup checks, scope limits and reproduction criteria. A1.1–A1.5 are in README.md; docs/CALLS.md defines both call boundaries.
 - docs/marks/ → standalone cube lettering candidates. See evidence/MARKS.md for vector and render checks.
 - docs/Bluebox-Resources.html → Q3.7 Info study with inline box marks and simulated history. Open offline; evidence/RESOURCES.md describes checks.
+- docs/marks/wordmarks/ → adjacent and inline 3D box candidates. See evidence/WORDMARKS.md for visual checks.

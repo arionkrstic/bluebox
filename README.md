@@ -55,6 +55,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.5 · done · Verify the four-tab workspace study, viewer teardown and sample resource graphs
 - [x] Q3.6 · done · Draw and check two cube lettering studies
 - [x] Q3.7 · done · Verify a resource-first Info tab and box logo studies
+- [x] Q3.8 · done · Compare eight 3D box and wordmark arrangements
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -335,3 +336,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-23 · Q3.6 — Added [Folded B](docs/marks/Folded-B.svg) and [Double B](docs/marks/Double-B.svg) as standalone logo candidates.
 - 2026-12-23 · Q3.7 — Claimed a standalone monitor and box mark study.
 - 2026-12-23 · Q3.7 — Verified [paired resource history](evidence/RESOURCES.md), spike navigation and six box studies using illustrative data.
+- 2026-12-23 · Q3.8 — Claimed a standalone wordmark comparison.
+- 2026-12-23 · Q3.8 — Compared [eight cube wordmarks](evidence/WORDMARKS.md) in light and dark, including toolbar sizes.
