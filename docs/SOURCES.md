@@ -51,7 +51,7 @@
 [49] https://developer.apple.com/tutorials/data/documentation/callkit.json — Apple • CallKit overview
 [50] https://developer.apple.com/support/downloads/terms/apple-developer-program/Apple-Developer-Program-License-Agreement-English.pdf — Apple • Developer Program agreement, Live Assistance
 
-## Machine platform references · December 22, 2026
+## Platform and historical research references · December 22, 2026
 
 See [comparison](COMPARISON.md) for exact repository revisions. These pages inform the design; they do not qualify an installed machine.
 
@@ -88,3 +88,19 @@ See [comparison](COMPARISON.md) for exact repository revisions. These pages info
 [66] https://www.microsoft.com/en-us/software-download/windows11 — Windows media and architecture
 
 [67] https://www.qemu.org/docs/master/system/introduction.html — QEMU accelerators and architectures
+
+## Communications review · 22 December 2026
+
+[68] https://developer.apple.com/documentation/livecommunicationkit.md — system integration for calling apps, not a FaceTime media grant
+
+[69] https://developers.openai.com/api/docs/models/gpt-live-1.2 — current modalities and session charges; recheck before use
+
+[70] https://developers.openai.com/api/docs/guides/voice-webrtc — negotiation, stopping video and retaining audio; see also https://developers.openai.com/api/docs/guides/live-conversations for context handling
+
+[71] https://support.apple.com/en-us/guide/messages/unsend-or-edit-a-message-ichtd68328c6/14.0/mac/13.0 — native iMessage editing and undo requirements
+
+[72] https://github.com/openclaw/imsg/blob/03659362796f995b4b13c6299306b1a5b537846d/docs/bridge.md — advanced mutations, not protected-mode baseline
+
+[73] https://github.com/openclaw/imsg/blob/03659362796f995b4b13c6299306b1a5b537846d/docs/install.md — macOS minimum
+
+[74] https://github.com/anomalyco/opencode/tree/1aa2f666a6bb573b5408002c8eb8c8e712e2deb0/packages/desktop — Cargo.toml and crates/opencode-ui/src/style.rs, keycap.rs, themes.rs; design reference only

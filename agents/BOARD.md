@@ -4,18 +4,18 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 
 - P0.1 / P0.2 · Planning editor · main · governance, reference, research lock · complete. No software built.
 - P0.3 / P0.4 · Planning editor · main · docs, evidence, ROADMAP.md and studies · source and visual checks complete. G1, S1, N1 and A1 boundaries recorded.
-- P0.5 · Planning editor · main · review and evidence/REVIEW.md · complete. All A1 items remain deferred; no call-control or audio access tested.
+- P0.5 · Planning editor · main · review and evidence/REVIEW.md · complete. At that review A1 was deferred; no call-control or audio access tested.
 - G1.6 / E1.1 / E1.2 / E1.4 · Integrator · main · evidence/LAB.md · Linux lab only; next use a clean host and real manager. No Windows equivalence.
 - P0.6 / G1.5 / D1.5 · Integrator · main · source preview · source tree 9e50149 and all three jobs verified. Mark review, installation and release remain separate.
 - H1.1 / L1.1 / S1.1 / R1.1 / R1.2 / C1.1 · Integrator · main · Cargo, src, tests and evidence · preview only. Next: a single owner in a private lab, no existing VM. No messaging authorization.
 
-- B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · design handoff. No active implementation. Next: B2.2 using docs/TESTING.md on an approved disposable lab. Do not use a personal guest.
+- B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · design handoff. No active implementation. Superseded by Q3.1; no backend bake-off. Do not use a personal guest.
 
-## Q3.1 · Communications review · docs/communications · active
+## Q3.1 · Communications review · docs/communications · closed
 
-Integrator owns README, ROADMAP, agents, docs and evidence. Start from 08e7b52; retain preview sources and earlier study. Verify roadmap continuity, mockup and gates. Independent read-only checks: C01 → A1 media failure cases; C02 → S1 releases and memory; C03 → J3 setup and access. No guest or personal data access.
+Integrator · README, ROADMAP, agents, docs and evidence. C01 reviewed call isolation, C02 resource evidence and C03 the guided setup contract on 5aec0af. Accepted sender counters, measured tiers and per-client grants. No active assignments. Next: claim J3.1 and run the offline fixture from docs/TESTING.md. G1 still gates Apple provisioning.
 
-Q3.2 · Integrator · docs/communications · src/bin/bluebox-ui.rs, evidence, docs and map. Keep diagnostics read-only. C04 reviews frozen native source and tests. Next: require independent channel labels with or without details.
+Q3.2 · Integrator · docs/communications · src/bin/bluebox-ui.rs, map and evidence. C04 cleared the frozen native patch for source only. Verified Linux X11 disclosure and themes; Windows UI and packaged scaling remain open. See evidence/COMMUNICATIONS.md. No live permissions granted.
 
 ## Preview assignment ledger
 

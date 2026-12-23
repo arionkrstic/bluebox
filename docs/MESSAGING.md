@@ -1,7 +1,3 @@
-# Optional service | Messages
-
-Bind this module to one explicitly selected, eligible machine with a dedicated restricted helper. No implicit default guest, SSH command grant, required chat access during setup or automatic pairing of agent workspaces. Read [the machine contract](AGENT-ACCESS.md) separately. The management verbs below describe the earlier single-instance proposal; add explicit machine selection for new operations and preserve v1 diagnostic semantics.
-
 # Developer interface | Two contracts
 
 **Management** is Bluebox-owned. Proposed verbs: `status`, `start`, `stop`, `restart`, `open`, `doctor`, `config`, `update`. A passive status query never starts a guest, opens a database or changes settings. `open` requests the display. Doctor lists checks and asks before active ones. Separate reads from mutations in config and update. Report a versioned JSON envelope with phase, evidence time, capability reasons, operation ID and pending changes. Exit 0 for a completed query, even if the runtime is stopped. Document denial, unavailability and ambiguous operation exits separately.
@@ -45,3 +41,7 @@ Bind each request key to the client, endpoint epoch, target and keyed digest. Pe
 ## Transfer in either direction
 
 Resolve opaque attachment handles only within an authorized conversation. Stage into private quota-limited directories using generated names and no-follow opens. Reject traversal, links, device paths and reparse points. Stream bounded chunks with backpressure, verify size and digest, then publish atomically. Keep bulk traffic separate from heartbeats. Expire staged copies after acknowledgment or timeout. A resumed upload must not trigger a second send.
+
+## What an upgrade cannot fix
+
+Apple documents editing an eligible iMessage up to five times in fifteen minutes and undoing a send within two minutes, starting with macOS 13. Older recipients can retain the original. Sonoma is not below that native threshold [71]. Observing a change via watch is not authority to cause it. The pinned imsg edit and unsend commands use its advanced injected bridge [72]. Do not enable it. No automated action in Bluebox until a supported path works with protections intact; show native-only separately.

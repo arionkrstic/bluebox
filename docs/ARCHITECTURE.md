@@ -1,59 +1,70 @@
-# A single machine service
+# Architecture | One owner, replaceable windows
 
-One Rust package, one per-user service, one writer per VM. GUI, CLI and agent requests execute the same validated operations. A packaging unit is not a security boundary. Keep modules internal until independent release or isolation is justified.
+**Proposed boundary.** Only the per-user runtime service owns the instance. A signed-in host user can close either window or quit the manager. Only an explicit, authorized lifecycle action requests shutdown.
 
 ```text
- Rune + tray       CLI         agent client
-      |             |               | stdio MCP
-      |             |          scoped adapter
-      +-------------+---------------+
-                    | local authenticated IPC
-           per-user machine service
-          /           |             \
- policy + grants   journal       resource ledger
-                      |
-           one driver per machine
-          /           |             \
-  private viewer   guest OS     pinned SSH channel
-                                 optional services
+Rune manager + tray       CLI / shim / local MCP
+         |                  |
+         +--- scoped IPC ---+
+                  |
+       Rust per-user service
+         |        |         |
+      control   viewer    session
+        QMP      lease    channel
+         |        |         |
+         QEMU + display     |
+              macOS helper -> imsg -> Messages
 ```
 
-The service owns desired state, grants and resource accounting. Only the selected driver controls the hypervisor. Keep privileged provider entry points unreachable to managed agents. A delegated provider, direct QEMU and Apple's framework never manage the same VM simultaneously. Clients cannot supply binaries, monitor commands, shell launch strings or raw paths.
+| Component | Authority and contract |
+|---|---|
+| Manager / tray | Render a versioned snapshot, then subscribe from its sequence. Offer only valid actions. Re-fetch on a gap. No message database or raw hypervisor control. |
+| Service | One instance lock and one disk writer. Serialize mutations by generation. Journal setup, applied settings, grants and operation states. Route secrets through OS storage. |
+| Runtime driver | Spawn without a shell using typed options. Confirm process start identity, executable, disk lease and control session before adoption. Report facts, not guessed readiness. |
+| Viewer | Attach on explicit request under a short lease. Transfer input only while focused. Disconnect releases keys, not the guest. Cannot issue monitor commands. |
+| Guest helper | Signed, least-privileged user-session process. Own the imsg child, fixed command set and private transfer staging. Never export a shell, Apple tokens or the database. |
 
-## Boundaries that earn their keep
+**Failure boundary.** If the manager dies, reopen it. If the service dies, reconcile the existing runtime before launch. If ownership cannot be proven, enter repair without signaling an unknown process. Each restart increments an epoch and invalidates stale replies and grants tied to the prior session.
 
-| Boundary | Contract | Add only when |
-|---|---|---|
-| Host | Inspect capabilities, protect IPC and secrets, register service, publish tray state. | A new host needs a native primitive. |
-| Driver | Probe, validate, create, start, observe, attach display, request shutdown and reconcile. Capabilities are explicit. | Existing driver fails a recorded compatibility or isolation test. |
-| Recipe | Versioned data: publisher, digest, architecture, minima, defaults, boot media, allowed bootstrap type, checks and license policy. | A distribution or edition needs a new profile. No downloadable executable plugins. |
-| Access | Authenticate a guest, verify a non-admin shell, authorize each operation, revoke the lease. | A different guest protocol has a demonstrated need. |
-| Optional service | Attach to one approved machine with its own evidence and grants. | A workload such as Messages passes separate gates. Never a core startup dependency. |
+# Host strategies and guest transport
 
-## Identity, concurrency and recovery
+## One policy boundary
 
-Use an OS-protected store for private keys and a transactional local catalog for machine ID, recipe digest, owner, volume ID, selected driver, desired/applied resources, operation journal and grants. Keep user names and display names out of identity comparisons. One private directory per VM owns its disk, mutable firmware variables, TPM or Apple platform state and private endpoints. Immutable verified bases may be shared read-only with reference counts. Never share writable images, host keys or seeded identities.
+The [stdio MCP adapter](AGENT-ACCESS.md) calls the same typed service operations as the CLI. Its input never chooses a shell command, host path, arbitrary recipient or VM. Its output never carries media or credentials. If the service cannot verify the caller independently, deny the operation. No ambient authority from a shared user account.
 
-1. **Plan without writes.** Validate host, rights, recipe, resources, access and policy. Return an expiring plan bound to principal, normalized inputs and current capabilities. No elevation or guest creation during planning.
-2. **Admit once.** Revalidate policy and available capacity under a shared reservation transaction. Unique principal plus request ID maps to a plan digest and stable operation. Repeats return that operation; changed input conflicts. Persist intent before launch.
-3. **Run independently.** Serialize changes per machine. Issue an epoch per boot, publish sequenced observations and let clients resume by cursor. On gaps fetch a fresh snapshot. Never infer SSH from a running process, or grant agent rights from SSH readiness.
-4. **Reconcile before retry.** Match the recorded driver identity, process start, disk lease and control handshake. Ensure the writer exclusion survives service death. If uncertain, quarantine for repair. Never kill by PID alone, relaunch on timeout or release a reservation while a writer might exist.
-5. **Retire deliberately.** Revoke access before graceful stop. Confirm exit and release transient budget, but charge retained disk. Delete only after separate confirmation of the machine and dependent data. A stopped machine is not an empty slot on disk.
+```text
+Incoming call (unproven) → verify endpoint, caller, agent and consent
+                         → audio in/out ↔ approved voice agent
+                         → camera gate → optional live video input
+Mute, revoke, hang up    → fence affected senders before cleanup
+```
 
-## Native boundaries
+[Call media](CALLS.md) has a separate lifetime, grant and bounded queue. No path through imsg, the management pipe or the viewer. The owner publishes coarse capability changes, not frames. A dropped media worker leaves message cursors and the guest intact.
 
-- **Linux:** systemd user service, owner-only Unix sockets with peer checks, KVM. Keep QMP private. No desktop requirement. The graphical autostart entry owns only the tray.
-- **Windows:** per-user logon process, caller-checked local named pipes, explicit DACL and remote denial. Validate WHPX and job containment independently. Avoid a privileged desktop service and window-lifetime kill semantics.
-- **macOS:** signed user helper, Keychain and authenticated XPC or protected local IPC. Evaluate QEMU/HVF for Linux against Virtualization.framework; prefer the latter for eligible Apple restores. [67] Keep the VM owner independent of the menu bar. Persist compatible hardware model, identifier and auxiliary storage per machine. [54][55]
+## Linux first, without assuming a desktop session
 
-Keep the [local agent interface](AGENT-ACCESS.md) separate from viewer authority. A personal messaging session gets a restricted helper, not a shell credential. Never enroll a guest on first network contact alone.
+Use a systemd user unit for the owner, independent of the graphical session and a separate graphical autostart entry for the tray. Check actual KVM access from the service context, not just CPU flags or file existence. Probe a disposable accelerated launch per Intel and AMD cell. Refuse silent TCG fallback. Use a private runtime directory, Unix sockets and peer credentials. Keep QMP off TCP; handle its greeting, negotiate capabilities and separate events from request IDs.[8][9]
 
-## Headless Linux | A temporary display
+## Windows is a parallel qualification track
 
+Target Windows 11 x64. Distinguish firmware virtualization, SLAT, Windows Hypervisor Platform installation and effective launch. Offer a native elevated feature change only after consent, journal it and resume after any reboot. Do not disable security features. WHPX uses Hyper-V infrastructure; its documented MMIO and display limitations warrant independent CPU, storage and display tests.[7]
+
+Use a per-user logon process, scoped mutex, explicitly secured local named pipe and a process group with a tested crash policy. Avoid accidental kill-on-close when a window exits. Evaluate inherited QMP stdio with separate stderr and a surviving controller process. If supervision cannot reconnect, refuse duplicate launch; qualify a reconnectable private control endpoint before release. Keep service work out of the interactive desktop and avoid a privileged Session 0 UI.
+
+## Trust before traffic
+
+| Candidate | Decision |
+|---|---|
+| Host-only managed SSH | First comparison against the reference. No manual setup: signed guest package, single-use pairing, pinned host key, restricted command and no agent, shell or broad forwarding. Remote Login consent and correct GUI-session grants are open tests. |
+| Helper-initiated private channel | Preferred if it removes Remote Login. Pair through an authentic local confirmation, bind both identities, use an established mutually authenticated library, rotate and revoke. Prove isolation and reachability on both hosts. |
+| QGA, serial or vsock | QGA defines management transports, not a ready macOS Messages session. Require proof of guest driver, host support and restricted verbs before use. Do not expose a generic command runner.[30] |
+
+Reject unattended first-use trust. If enrollment cannot be authenticated without one extra confirmation, ask for it. A network address alone proves nothing.
+# Headless Linux | A temporary display
 
 **Steady state has no viewer.** The user service runs without a desktop, tray, X server, Wayland compositor or frame polling. The guest may still need an unlocked graphical session. Never hide that dependency behind automatic login. With locked keys, wait for an authorized unlock. Treat server boot without a desktop and operation without an authenticated guest session as separate tests.
 
-### Proposed remote ceremony
+## Proposed remote ceremony
 
 1. From a trusted administration session the operator requests `bluebox open --temporary`. Verify the management principal and require fresh authorization. No public listener, cloud rendezvous, web login or universal remote-control privilege.
 2. Use the operator's existing authenticated management connection to pair a native viewer. Prefer a packaged client that establishes a pinned, encrypted tunnel to the existing SSH service with negotiated forwarding to a private Unix display socket. No hand-written forwarding command, disabled key checks or general shell grant to Bluebox. Without a pre-established trusted route, require local enrollment; refuse insecure bootstrap.
@@ -61,6 +72,6 @@ Keep the [local agent interface](AGENT-ACCESS.md) separate from viewer authority
 4. Present authentic guest pixels and direct human input only. No stored frames, diagnostics or keystroke logging. Prefer a trusted system viewer over processing authentication input in Bluebox. The host and viewer are necessarily in the trust boundary. Never claim protection from a compromised endpoint.
 5. Proposed limits: redeem within 60 seconds; warn before a 10-minute idle expiry or 30-minute maximum. On expiry, revocation, disconnect or host sleep, release pressed keys, close stream and socket, destroy lease and stop rendering. Reopen with fresh authorization, not a VM restart.
 
-### Acceptance
+## Acceptance
 
 Exercise peer mismatch, replay, concurrent viewers, timeout, revoked access and a dropped connection during setup. Verify zero untrusted accepts, zero unneeded display listeners and zero continuous frame requests after detach. Repeat status, start, stop, restart, display request, settings, doctor and update from both manager and CLI. No live Apple action is authorized by these tests.

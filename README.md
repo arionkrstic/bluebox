@@ -1,21 +1,19 @@
 # Bluebox
 
-**Local virtual machines for people and their agents.** Choose an operating system, pick where it lives, then open its desktop or let an approved agent use it over SSH. No hosted control plane, Bluebox account or AI subscription.
+**A small, local-first iMessage utility for Linux and Windows.** The goal is to sign in through macOS once, close the window and keep messaging. One managed runtime, not a general VM manager. No Bluebox account or AI subscription required.
 
-**Developer preview.** Today you can run the Rust diagnostics and native Rune window below. VM creation, BIOS guidance, SSH, MCP, installers and messaging are planned, not available. The targets are **Linux, macOS and Windows**. No complete host/guest combination is qualified yet.
+**Source preview only.** The native Rune window and Rust CLI show host diagnostics. No installer, guest provisioning, message access, MCP server or calling yet. The proposed no-Mac route is [blocked by the standard terms we reviewed](docs/DECISIONS.md). No Apple software is included.
 
-| Planned experience | What Bluebox handles |
-|---|---|
-| Create a machine | Check the computer first, explain firmware or permission changes and resume setup after a restart. |
-| Pick a guest | Small Linux for a shell, Mint for a desktop, Windows 11 or eligible macOS. Show only valid combinations and explain unavailable ones. |
-| Choose storage | Put a growable disk on a selected SSD or HDD. Show actual use, free space and the maximum separately. |
-| Give an agent a workspace | Approve a template and limits once. One local MCP connection creates machines and routes SSH only to assigned guests. Revoke access without deleting work. |
+![Native Rune preview on Linux, light and dark](evidence/compact.png)
 
-[Plan](docs/PLAN.md) · [Host and guest matrix](docs/PLATFORMS.md) · [Existing alternatives](docs/COMPARISON.md) · [Agent access](docs/AGENT-ACCESS.md) · [Live roadmap](#live-roadmap)
+[Plan](docs/PLAN.md) · [Alternatives](docs/COMPARISON.md) · [Host and version checks](docs/PLATFORMS.md) · [Agent setup](docs/AGENT-ACCESS.md) · [Live roadmap](#live-roadmap)
 
-![Native Rune window in light and dark mode](evidence/window.png)
+## Design goals
 
-The image shows two actual Rune renders in an isolated environment without a KVM device. Device access, a running guest and working messaging are separate facts.
+- **iMessage first.** Check monitoring, sending and permissions separately. Keep the VM out of the way.
+- **3 GiB by default.** Offer 2 GiB for messages only and a warning below it. These are guest targets, not measured total system costs.
+- **Personal agents.** Let an approved agent guide setup with local MCP, never a shell or Apple credentials.
+- **[FaceTime Audio and Video](docs/CALLS.md).** Talk to an agent and optionally show it something. Camera off means no new video to the model. A supported FaceTime media path is not established.
 
 ## Try the preview
 
@@ -36,10 +34,6 @@ The CLI has no third-party runtime dependency. Cargo may fetch the locked option
 
 JSON version 1; exit 0 means the query ran, not that messaging works. Unknown commands exit 2 without repeating arguments. [Validation](evidence/HOST.md) · [Disposable Linux experiment](evidence/LAB.md)
 
-## What about iMessage?
-
-It remains a separate optional service. A Linux development machine must not depend on Apple sign-in or permissions. The original no-Mac goal remains open: the [standard macOS terms](https://www.apple.com/legal/sla/docs/macOS27.pdf) do not authorize provisioning macOS on an ordinary non-Apple PC. An eligible Mac guest does not guarantee Messages activation. Never share credentials in Bluebox or an issue. This project is independent of Apple.
-
 [Architecture](docs/ARCHITECTURE.md) · [Setup](docs/INSTALLATION.md) · [Storage](docs/STORAGE.md) · [Design](docs/DESIGN.md) · [Testing](docs/TESTING.md) · [Delivery order](ROADMAP.md) · [Sources](docs/SOURCES.md)
 
 [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md) · [Work board](agents/BOARD.md) · [Notices](THIRD_PARTY_NOTICES.md) · [MIT](LICENSE)
@@ -48,18 +42,28 @@ It remains a separate optional service. A Linux development machine must not dep
 
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
-### Q3 · Communications refocus · active
+### Q3 · Communications refocus · done
 
-- [ ] Q3.1 · active · Restore a single communications runtime, call targets and compact status design
+- [x] Q3.1 · done · Refocus the plan on one communications runtime, call targets and compact status design
+- [x] Q3.2 · done · Replace diagnostic cards with compact native Rune status and verify light and dark
 
-- [ ] Q3.2 · active · Replace diagnostic cards with compact native Rune status and verify light and dark
+### G1 · Apple permissions and project clearance · blocked
 
-### B2 · Reuse before building · ready
+- [x] G1.1 · done · Review no-Mac grant requirements with the owner
+- [ ] G1.2 · blocked · Obtain a written basis covering distribution and enabling non-Apple use
+- [ ] G1.3 · blocked · Resolve service automation, remote display and relay interpretation
+- [ ] G1.4 · blocked · Approve or decline a separate physical Mac option explicitly
+- [ ] G1.5 · unverified · Clear name, trademarks and public-source scope before publication
+- [x] G1.6 · done · Approve original study and its limited experiment boundaries
 
-- [x] B2.1 · done · Replan local machines, host support and delegated access
-- [ ] B2.2 · ready · Benchmark pinned Nido against direct QEMU with the same approved Linux fixture
-- [ ] B2.3 · blocked · Compare App Sandbox setup and recovery on a supported host
-- [ ] B2.4 · blocked · Record integration, upstream contribution or stop decision and measured costs
+### J3 · Agent-guided setup without a shell · ready
+
+- [ ] J3.1 · ready · Freeze discovery, checkpoint and next-action schemas; run two offline clients
+- [ ] J3.2 · blocked · Enforce identity, narrow grants, explicit local consent and live revocation
+- [ ] J3.3 · blocked · Reconcile replay, cancellation, epoch changes and interrupted setup
+- [ ] J3.4 · blocked · Pause at sign-in, permissions or ineligible host without capturing private input
+- [ ] J3.5 · blocked · Prove scoped runtime management cannot interrupt an active call silently
+- [ ] J3.6 · blocked · Qualify Hermes and OpenClaw against the local MCP guide independently
 
 ### K2 · Compatibility and firmware guidance · ready
 
@@ -67,7 +71,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] K2.2 · ready · Separate VT-x or SVM disabled from unsupported CPU, policy and nested hosts
 - [ ] K2.3 · blocked · Distinguish KVM device, permission, API and actual acceleration failures
 - [ ] K2.4 · blocked · Check WHPX feature, hypervisor, SLAT and reboot state without false BIOS advice
-- [ ] K2.5 · blocked · Check Mac architecture, entitlement, framework and restore compatibility
+- [ ] K2.5 · deferred · Retired: check Mac architecture, entitlement, framework and restore compatibility
 - [ ] K2.6 · blocked · Resume after a confirmed change without silently switching to software emulation
 
 ### H1 · Host core · ready
@@ -79,46 +83,13 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] H1.5 · blocked · Enforce local peer identity, per-client scopes and revocation
 - [ ] H1.6 · blocked · Protect secrets and reject unauthenticated management access
 
-### P2 · Storage pools and resource limits · ready
+### E1 · Viewer and ownership experiment · unverified
 
-- [ ] P2.1 · ready · Model volume identity, disk cap, real allocation, free space and reserve
-- [ ] P2.2 · blocked · Admit concurrent RAM, vCPU, disk and retained-machine reservations atomically
-- [ ] P2.3 · blocked · Prove sparse growth, quota enforcement and read-only shared base accounting
-- [ ] P2.4 · blocked · Reject a missing or replaced volume without creating a fallback on another drive
-- [ ] P2.5 · blocked · Verify offline move, interrupted copy, disk growth and recovery on SSD and HDD
-- [ ] P2.6 · blocked · Validate retention, export, explicit erase and safe shared-cache removal
-
-### U2 · Guest profiles and setup · ready
-
-- [ ] U2.1 · ready · Define versioned recipe data, supported architectures, media provenance and rights
-- [ ] U2.2 · blocked · Verify signed downloads, resume, cancellation and reboot checkpoints
-- [ ] U2.3 · blocked · Provision Debian cloud with unique seed, SSH identity and installed reboot
-- [ ] U2.4 · blocked · Compare 1 GiB and 2 GiB Linux under update and agent workload
-- [ ] U2.5 · blocked · Qualify Mint Xfce desktop installer and SSH opt-in independently of cloud-init
-- [ ] U2.6 · blocked · Prove Windows 11 license, media, UEFI, persistent TPM, drivers and installed boot
-- [ ] U2.7 · blocked · Pair a standard Windows OpenSSH account and verify it after reboot
-- [ ] U2.8 · blocked · Validate an eligible Apple restore, persistent platform state and Remote Login choice
-- [ ] U2.9 · blocked · Prove adding another Linux recipe without changing the core service
-
-### J2 · Agent-created machines over MCP and SSH · ready
-
-- [ ] J2.1 · ready · Specify local stdio tools, structured errors and per-client capability fixtures
-- [ ] J2.2 · blocked · Bind a time-limited grant to exact templates, budgets, network and retention
-- [ ] J2.3 · blocked · Make create idempotent through collisions, cancellation and service crashes
-- [ ] J2.4 · blocked · Enroll unique guest keys; reject wrong host, stale epoch and cloned identity
-- [ ] J2.5 · blocked · Verify bounded non-admin commands, output truncation and uncertain execution
-- [ ] J2.6 · blocked · Stage file transfers with directional grants, safe paths and byte limits
-- [ ] J2.7 · blocked · Reject cross-agent enumeration, host access and policy escalation
-- [ ] J2.8 · blocked · Exercise expiry, live revocation, release and retained disk accounting
-- [ ] J2.9 · blocked · Verify two real MCP clients against one local service without shared credentials
-
-### Z2 · Multi-machine experience · ready
-
-- [ ] Z2.1 · ready · Specify the picker, resource summary, access consent and blocked states
-- [ ] Z2.2 · blocked · Render native machine list with explicit target and per-machine controls
-- [ ] Z2.3 · blocked · Test two simultaneous guests, independent viewers, stop and failure isolation
-- [ ] Z2.4 · blocked · Match CLI, tray and Rune actions without implicit mutation targets
-- [ ] Z2.5 · blocked · Verify screen readers, keyboard, scaling and restart recovery on all three hosts
+- [x] E1.1 · done · Freeze a disposable non-Apple guest fixture and emulator hashes
+- [ ] E1.2 · unverified · Test KVM control, heartbeat and viewer separation
+- [ ] E1.3 · blocked · Test WHPX control, heartbeat and viewer separation independently
+- [x] E1.4 · done · Inject a missing shutdown acknowledgment and prove bounded recovery
+- [ ] E1.5 · blocked · Verify a single lifecycle owner per host without a general VM manager
 
 ### L1 · Linux integration · unverified
 
@@ -134,27 +105,30 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] W1.3 · blocked · Prove named-pipe isolation and per-user process containment
 - [ ] W1.4 · blocked · Test Explorer restart, fast user switching and signed setup
 
-### Y2 · macOS host · ready
-
-- [ ] Y2.1 · ready · Define Apple silicon build, entitlement and signed helper checks
-- [ ] Y2.2 · blocked · Prove native arm64 Linux boot, authenticated SSH and independent viewer on Mac
-- [ ] Y2.3 · blocked · Verify Keychain, owner isolation, login session, menu bar and wake recovery
-- [ ] Y2.4 · blocked · Test notarized installation, update, rollback and uninstall on a clean Mac
-
-### E1 · Viewer and ownership experiment · unverified
-
-- [x] E1.1 · done · Freeze a disposable non-Apple guest fixture and emulator hashes
-- [ ] E1.2 · unverified · Test KVM control, heartbeat and viewer separation
-- [ ] E1.3 · blocked · Test WHPX control, heartbeat and viewer separation independently
-- [x] E1.4 · done · Inject a missing shutdown acknowledgment and prove bounded recovery
-- [ ] E1.5 · blocked · Choose lifecycle ownership per platform using the B2 comparison
-
 ### N1 · Headless Linux and temporary display · blocked
 
 - [ ] N1.1 · blocked · Prove service-only boot with no graphical host or continuous rendering
 - [ ] N1.2 · blocked · Validate private display lease, peer binding, expiry and revocation
 - [ ] N1.3 · blocked · Verify CLI and Rune parity, disconnect survival and secure reopen
 - [ ] N1.4 · blocked · Qualify locked-start behavior and consented reauthentication without reset
+
+### V1 · One eligible macOS runtime · blocked
+
+- [ ] V1.1 · blocked · Approve exact host, OS, media, purpose and firmware matrix
+- [ ] V1.2 · blocked · Verify provenance and resumable download journal
+- [ ] V1.3 · blocked · Measure sparse growth, capacity preflight and out-of-space behavior
+- [ ] V1.4 · blocked · Prove trusted display attach, input release and detach
+- [ ] V1.5 · blocked · Pair helper without manual SSH or a reusable enrollment secret
+- [ ] V1.6 · blocked · Prove console-session startup, permissions and revocation
+- [ ] V1.7 · blocked · Separate account activation, cloud sync and actual service readiness
+
+### P3 · Memory and macOS choice · ready
+
+- [ ] P3.1 · ready · Specify 3 GiB default, 2 GiB messaging, custom warnings and safe restoration fixtures
+- [ ] P3.2 · blocked · Validate headroom, lower settings and restart readback for each build
+- [ ] P3.3 · blocked · Measure detached CPU, swap, audio, display and transfers across RAM tiers
+- [ ] P3.4 · blocked · Publish measured build comparison with native versus agent capability evidence
+- [ ] P3.5 · blocked · Verify offline disk move, release migration, rollback and reauthorization
 
 ### R1 · Rune shell · unverified
 
@@ -165,7 +139,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] R1.5 · blocked · Exercise scripted trees, screenshots and interaction failures
 - [ ] R1.6 · blocked · Visually inspect packaged mixed-DPI, accessibility and GPU fallback
 
-### S1 · Readiness and optional Messages checks · unverified
+### S1 · Readiness and Messages checks · unverified
 
 - [ ] S1.1 · unverified · Define capability evidence, expiry, five states and invalidation dependencies
 - [ ] S1.2 · blocked · Prove boot, session, helper and transport checks independently
@@ -175,13 +149,40 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] S1.6 · blocked · Advance automatically on fresh evidence and reopen only the failed step
 - [ ] S1.7 · blocked · Reject visual automation and timer-based completion in every setup path
 
+### M1 · Messaging contract · blocked
+
+- [ ] M1.1 · blocked · Approve imsg release signer, source mapping and guest payload
+- [ ] M1.2 · blocked · Negotiate status and read permission without conversation probes
+- [ ] M1.3 · blocked · Verify scoped chats, history, group routing and reaction capability
+- [ ] M1.4 · blocked · Journal sends and prove no retransmission on unknown outcomes
+- [ ] M1.5 · blocked · Reconcile subscriptions, overflow, mutations and database epochs
+- [ ] M1.6 · blocked · Stage attachments both ways with quotas, hash checks and expiry
+- [ ] M1.7 · blocked · Verify consented end-to-end send, receive and recipient confirmation
+
 ### C1 · CLI and messaging compatibility · unverified
 
-- [ ] C1.1 · unverified · Freeze multi-machine management CLI, exit semantics and JSON schemas
+- [ ] C1.1 · unverified · Freeze single-runtime management CLI, exit semantics and JSON schemas
 - [ ] C1.2 · blocked · Compare shim output, stderr, exit and interrupt behavior to the pin
 - [ ] C1.3 · blocked · Exercise persistent RPC, backpressure and revoked clients
 - [ ] C1.4 · blocked · Validate OpenClaw and Hermes separately with synthetic fixtures
 - [ ] C1.5 · blocked · Test opted-in real integrations without shared global credentials
+
+### A1 · FaceTime Audio to a personal agent · ready
+
+- [ ] A1.1 · ready · Verify a supported FaceTime Audio endpoint and two-way media entitlement
+- [ ] A1.2 · blocked · Map an incoming call to a chosen local agent with caller consent and disclosure
+- [ ] A1.3 · ready · Prove full-duplex voice, interruption, mute and hang-up with synthetic audio
+- [ ] A1.4 · blocked · Test denial, wrong-agent isolation, dropped calls and zero retained audio
+- [ ] A1.5 · blocked · Verify an approved real FaceTime Audio call independently of ordinary VoIP
+
+### A3 · FaceTime Video and model handoff · ready
+
+- [ ] A3.1 · ready · Establish a permitted camera track and authoritative remote state signal
+- [ ] A3.2 · blocked · Validate an opt-in GPT-Live-1.2 audio session with inactive video negotiation
+- [ ] A3.3 · blocked · Test audio continuity, zero video egress while off and fresh consent on reconnect
+- [ ] A3.4 · blocked · Prove call-bound routing, context reset, tool isolation and teardown on revocation
+- [ ] A3.5 · blocked · Measure bridge latency, interruptions and provider usage by modality
+- [ ] A3.6 · blocked · Verify an approved live camera call on each exact supported combination
 
 ### F1 · Reliability and privacy · blocked
 
@@ -208,43 +209,6 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] D1.5 · done · Obtain explicit publication approval and verify public content and CI
 - [ ] D1.6 · blocked · Approve release candidate and verify signed assets from clean machines
 
-### G1 · Apple permissions and project clearance · blocked
-
-- [x] G1.1 · done · Review no-Mac grant requirements with the owner
-- [ ] G1.2 · blocked · Obtain a written basis covering distribution and enabling non-Apple use
-- [ ] G1.3 · blocked · Resolve service automation, remote display and relay interpretation
-- [ ] G1.4 · blocked · Approve or decline a separate physical Mac option explicitly
-- [ ] G1.5 · unverified · Clear name, trademarks and public-source scope before publication
-- [x] G1.6 · done · Approve the exact plan and permitted experiment boundaries
-
-### V1 · Optional Apple runtime · blocked
-
-- [ ] V1.1 · blocked · Approve exact host, OS, media, purpose and firmware matrix
-- [ ] V1.2 · blocked · Verify provenance and resumable download journal
-- [ ] V1.3 · blocked · Measure sparse growth, capacity preflight and out-of-space behavior
-- [ ] V1.4 · blocked · Prove trusted display attach, input release and detach
-- [ ] V1.5 · blocked · Pair helper without manual SSH or a reusable enrollment secret
-- [ ] V1.6 · blocked · Prove console-session startup, permissions and revocation
-- [ ] V1.7 · blocked · Separate account activation, cloud sync and actual service readiness
-
-### M1 · Messaging contract · blocked
-
-- [ ] M1.1 · blocked · Approve imsg release signer, source mapping and guest payload
-- [ ] M1.2 · blocked · Negotiate status and read permission without conversation probes
-- [ ] M1.3 · blocked · Verify scoped chats, history, group routing and reaction capability
-- [ ] M1.4 · blocked · Journal sends and prove no retransmission on unknown outcomes
-- [ ] M1.5 · blocked · Reconcile subscriptions, overflow, mutations and database epochs
-- [ ] M1.6 · blocked · Stage attachments both ways with quotas, hash checks and expiry
-- [ ] M1.7 · blocked · Verify consented end-to-end send, receive and recipient confirmation
-
-### A1 · FaceTime Audio to your agents · deferred
-
-- [ ] A1.1 · deferred · Verify a supported FaceTime Audio endpoint and two-way media entitlement
-- [ ] A1.2 · deferred · Map an incoming call to a chosen local agent with caller consent and disclosure
-- [ ] A1.3 · deferred · Prove full-duplex voice, interruption, mute and hang-up with synthetic audio
-- [ ] A1.4 · deferred · Test denial, wrong-agent isolation, dropped calls and zero retained audio
-- [ ] A1.5 · deferred · Verify an approved real FaceTime Audio call independently of ordinary VoIP
-
 ### X1 · Later scope · deferred
 
 - [ ] X1.1 · deferred · Qualify additional Linux families and architectures
@@ -259,6 +223,66 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] P0.4 · done · Draw and inspect compact light and dark state studies
 - [x] P0.5 · done · Validate review packet, citations and checklist parity
 - [x] P0.6 · done · Exercise the progress workflow on GitHub after push approval
+
+<details>
+<summary>Retired VM-manager work · historical IDs only, not planned</summary>
+
+### B2 · Retired: Reuse before building · deferred
+
+- [x] B2.1 · done · Replan local machines, host support and delegated access
+- [ ] B2.2 · deferred · Benchmark pinned Nido against direct QEMU with the same approved Linux fixture
+- [ ] B2.3 · deferred · Compare App Sandbox setup and recovery on a supported host
+- [ ] B2.4 · deferred · Record integration, upstream contribution or stop decision and measured costs
+
+### P2 · Retired: Storage pools and resource limits · deferred
+
+- [ ] P2.1 · deferred · Model volume identity, disk cap, real allocation, free space and reserve
+- [ ] P2.2 · deferred · Admit concurrent RAM, vCPU, disk and retained-machine reservations atomically
+- [ ] P2.3 · deferred · Prove sparse growth, quota enforcement and read-only shared base accounting
+- [ ] P2.4 · deferred · Reject a missing or replaced volume without creating a fallback on another drive
+- [ ] P2.5 · deferred · Verify offline move, interrupted copy, disk growth and recovery on SSD and HDD
+- [ ] P2.6 · deferred · Validate retention, export, explicit erase and safe shared-cache removal
+
+### U2 · Retired: Guest profiles and setup · deferred
+
+- [ ] U2.1 · deferred · Define versioned recipe data, supported architectures, media provenance and rights
+- [ ] U2.2 · deferred · Verify signed downloads, resume, cancellation and reboot checkpoints
+- [ ] U2.3 · deferred · Provision Debian cloud with unique seed, SSH identity and installed reboot
+- [ ] U2.4 · deferred · Compare 1 GiB and 2 GiB Linux under update and agent workload
+- [ ] U2.5 · deferred · Qualify Mint Xfce desktop installer and SSH opt-in independently of cloud-init
+- [ ] U2.6 · deferred · Prove Windows 11 license, media, UEFI, persistent TPM, drivers and installed boot
+- [ ] U2.7 · deferred · Pair a standard Windows OpenSSH account and verify it after reboot
+- [ ] U2.8 · deferred · Validate an eligible Apple restore, persistent platform state and Remote Login choice
+- [ ] U2.9 · deferred · Prove adding another Linux recipe without changing the core service
+
+### J2 · Retired: Agent-created machines over MCP and SSH · deferred
+
+- [ ] J2.1 · deferred · Specify local stdio tools, structured errors and per-client capability fixtures
+- [ ] J2.2 · deferred · Bind a time-limited grant to exact templates, budgets, network and retention
+- [ ] J2.3 · deferred · Make create idempotent through collisions, cancellation and service crashes
+- [ ] J2.4 · deferred · Enroll unique guest keys; reject wrong host, stale epoch and cloned identity
+- [ ] J2.5 · deferred · Verify bounded non-admin commands, output truncation and uncertain execution
+- [ ] J2.6 · deferred · Stage file transfers with directional grants, safe paths and byte limits
+- [ ] J2.7 · deferred · Reject cross-agent enumeration, host access and policy escalation
+- [ ] J2.8 · deferred · Exercise expiry, live revocation, release and retained disk accounting
+- [ ] J2.9 · deferred · Verify two real MCP clients against one local service without shared credentials
+
+### Z2 · Retired: Multi-machine experience · deferred
+
+- [ ] Z2.1 · deferred · Specify the picker, resource summary, access consent and blocked states
+- [ ] Z2.2 · deferred · Render native machine list with explicit target and per-machine controls
+- [ ] Z2.3 · deferred · Test two simultaneous guests, independent viewers, stop and failure isolation
+- [ ] Z2.4 · deferred · Match CLI, tray and Rune actions without implicit mutation targets
+- [ ] Z2.5 · deferred · Verify screen readers, keyboard, scaling and restart recovery on all three hosts
+
+### Y2 · Retired: macOS host · deferred
+
+- [ ] Y2.1 · deferred · Define Apple silicon build, entitlement and signed helper checks
+- [ ] Y2.2 · deferred · Prove native arm64 Linux boot, authenticated SSH and independent viewer on Mac
+- [ ] Y2.3 · deferred · Verify Keychain, owner isolation, login session, menu bar and wake recovery
+- [ ] Y2.4 · deferred · Test notarized installation, update, rollback and uninstall on a clean Mac
+
+</details>
 
 ## Progress
 
@@ -288,3 +312,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · B2.1 — Reframed Bluebox around personal and agent VMs, with firmware guidance, storage budgets and an engine comparison before implementation.
 - 2026-12-22 · Q3.1 — Claimed a communications-only plan and archived the prior UI baseline.
 - 2026-12-22 · Q3.1 — Closed C01–C03 design reads; claimed the compact native preview under Q3.2.
+- 2026-12-22 · Q3.1 — Replaced the VM-manager plan with one iMessage runtime, independent call gates, resource choices and guided agent setup.
+- 2026-12-22 · Q3.2 — Prepared a compact Rune source preview with separate iMessage and FaceTime labels, preserving the previous window.

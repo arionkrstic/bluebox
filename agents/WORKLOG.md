@@ -130,3 +130,13 @@
 - Evidence: Three independent reviews on 5aec0af: require sender counters, measured tiers and revocable grants. Baseline Linux UI suite passed 12 tests.
 - Blockers: No supported FaceTime endpoint established.
 - Next: Run the native channel disclosure regression, inspect isolated renders and reconcile the roadmap.
+## 2026-12-22 · Q3.1 · Integrator · docs/communications · done
+- Work: Replaced the VM-manager plan with one iMessage runtime, independent call gates, resource choices and guided agent setup.
+- Evidence: Reviewed release and bridge requirements and preserved earlier task IDs as history. See docs/CALLS.md, docs/PLATFORMS.md and evidence/COMMUNICATIONS.md.
+- Blockers: G1, FaceTime endpoint and valid remote camera state remain unresolved.
+- Next: Claim J3.1 and exercise the counted offline setup fixture. Do not start a guest.
+## 2026-12-22 · Q3.2 · Integrator · docs/communications · done
+- Work: Prepared a compact Rune source preview with separate iMessage and FaceTime labels, preserving the previous window.
+- Evidence: New keyed assertion failed on baseline; Linux core 10 and UI-inclusive 13 passed after change. C04 source review and isolated X11 captures passed. See evidence/COMMUNICATIONS.md.
+- Blockers: No Windows UI, installed platform or communications proof.
+- Next: Verify R1.5 and R1.6 at mixed scales in a separate QA round. Use the 08e7b52 window for comparison.

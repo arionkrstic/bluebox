@@ -39,144 +39,105 @@ fn appearance_and_disclosure_are_independent() {
 
 use rune::{AppSpec, Cx, El, TextStyle, col, el, oklch, row, text, tok};
 
-const SIZE: (f32, f32) = (400.0, 284.0);
+const SIZE: (f32, f32) = (372.0, 242.0);
 
 fn view(s: &State, cx: &mut Cx<State>) -> El {
     let system_dark = cx.system_dark();
     let dark = s.dark.unwrap_or(system_dark);
     let t = tok::theme(dark);
     let blue = oklch(if dark { 0.78 } else { 0.49 }, 0.14, 256.0);
-    let label = TextStyle::new(13.0, 550.0).lh(18.0);
-
-    let appearance = row()
-        .key("theme")
-        .role("switch")
-        .label("Dark mode")
-        .checked(dark)
-        .focusable(true)
-        .focus_ring(2.0, 3.0, blue)
-        .h(28.0)
-        .items_center()
-        .gap(8.0)
-        .on_press(move |s: &mut State| s.toggle_theme(system_dark))
-        .child(text("Dark mode").font(label).color(t.text_secondary))
-        .child(
-            el().size(34.0, 20.0)
-                .radius(10.0)
-                .fill(if dark {
-                    tok::accent(0, true)
-                } else {
-                    t.control_off
-                })
-                .child(
-                    el().size(16.0, 16.0)
-                        .radius(8.0)
-                        .fill(t.knob)
-                        .absolute(if dark { 16.0 } else { 2.0 }, 2.0),
-                ),
-        );
+    let small = TextStyle::new(13.0, 500.0).lh(18.0);
+    let body = TextStyle::new(14.0, 500.0).lh(20.0);
+    let line = || el().w_full().h(1.0).fill(t.separator);
+    let action = |key: &'static str, name: &'static str| {
+        row()
+            .key(key)
+            .role("button")
+            .label(name)
+            .focusable(true)
+            .focus_ring(2.0, 2.0, blue)
+            .radius(4.0)
+            .px(6.0)
+            .h(30.0)
+            .items_center()
+            .hover_fill(t.hover)
+            .child(text(name).font(small).color(t.text_secondary))
+    };
+    let fact = |name: &'static str, key: &'static str, value: &'static str| {
+        row()
+            .w_full()
+            .h(28.0)
+            .items_center()
+            .justify_between()
+            .child(text(name).font(body).color(t.text))
+            .child(text(value).key(key).font(small).color(t.text_secondary))
+    };
     let header = row()
         .w_full()
         .items_center()
         .gap(8.0)
-        .child(
-            el().size(20.0, 20.0)
-                .radius(6.0)
-                .fill(blue)
-                .center()
-                .child(el().size(10.0, 10.0).radius(3.0).border(2.0, t.bg)),
-        )
+        .child(el().size(14.0, 14.0).border(3.0, blue).radius(2.0))
         .child(
             text("Bluebox")
                 .font(TextStyle::new(15.0, 650.0))
                 .color(t.text)
                 .grow(1.0),
         )
-        .child(appearance);
-
-    let summary = col()
+        .child(
+            action("theme", if dark { "Light mode" } else { "Dark mode" })
+                .on_press(move |s: &mut State| s.toggle_theme(system_dark)),
+        );
+    let mut status = col()
         .w_full()
-        .gap(4.0)
-        .child(
-            row()
-                .items_center()
-                .gap(8.0)
-                .child(
-                    el().size(12.0, 12.0)
-                        .radius(6.0)
-                        .border(3.0, tok::accent(3, dark)),
-                )
-                .child(
-                    text("Service unavailable")
-                        .key("service")
-                        .font(TextStyle::new(22.0, 600.0).lh(28.0))
-                        .color(t.text),
-                ),
-        )
-        .child(
-            text("This preview can’t send or receive messages.")
-                .font(TextStyle::new(14.0, 400.0).lh(20.0))
+        .grow(1.0)
+        .child(fact("iMessage", "messages", "Not connected"))
+        .child(fact("FaceTime", "calls", "Not available"));
+    if s.expanded {
+        status = status
+            .child(fact("Runtime", "status", bluebox::STATUS))
+            .child(fact("KVM access at launch", "kvm", s.kvm));
+    } else {
+        status = status.child(el().h(12.0)).child(
+            text("This preview only checks your computer.")
+                .font(small)
                 .color(t.text_secondary)
                 .wrap(),
         );
-
-    let disclosure = row()
-        .key("details")
-        .role("button")
-        .label("Host details")
-        .expanded(s.expanded)
-        .focusable(true)
-        .focus_ring(2.0, 2.0, blue)
+    }
+    let footer = row()
         .w_full()
-        .h(44.0)
-        .px(16.0)
         .items_center()
         .justify_between()
-        .radius(12.0)
-        .hover_fill(t.hover)
-        .on_press(State::toggle_details)
-        .child(text("Host details").font(label).color(t.text))
         .child(
-            text(if s.expanded { "Hide" } else { "Show" })
-                .font(label)
-                .color(blue),
+            text("Service unavailable")
+                .key("service")
+                .font(small)
+                .color(t.text_secondary),
+        )
+        .child(
+            action(
+                "details",
+                if s.expanded {
+                    "Hide details"
+                } else {
+                    "Host details"
+                },
+            )
+            .expanded(s.expanded)
+            .on_press(State::toggle_details),
         );
-    let mut details = col()
-        .w_full()
-        .radius(12.0)
-        .fill(t.card)
-        .border(1.0, t.card_border)
-        .child(disclosure);
-    if s.expanded {
-        let fact = |name: &'static str, key: &'static str, value: &'static str| {
-            row()
-                .w_full()
-                .items_center()
-                .justify_between()
-                .child(text(name).font(tok::type_::BODY).color(t.text_secondary))
-                .child(text(value).key(key).font(label).color(t.text))
-        };
-        details = details.child(el().w_full().h(1.0).fill(t.separator)).child(
-            col()
-                .w_full()
-                .px(16.0)
-                .py(12.0)
-                .gap(8.0)
-                .child(fact("KVM access at launch", "kvm", s.kvm))
-                .child(fact("Runtime", "status", bluebox::STATUS)),
-        );
-    }
-
     col()
         .w_full()
         .h_full()
-        .px(24.0)
-        .py(24.0)
-        .gap(20.0)
         .fill(t.bg)
+        .px(20.0)
+        .py(12.0)
+        .gap(10.0)
         .child(header)
-        .child(summary)
-        .child(details)
+        .child(line())
+        .child(status)
+        .child(line())
+        .child(footer)
 }
 
 fn main() {
@@ -200,6 +161,31 @@ mod tests {
             .into_iter()
             .find(|e| e.key.as_deref() == Some(key))?
             .text
+    }
+
+    #[test]
+    fn channels_stay_visible_and_unverified_in_both_themes() {
+        for system_dark in [false, true] {
+            let env = Env {
+                system_dark,
+                scale: 1.0,
+            };
+            let mut rt = Runtime::new(
+                State {
+                    kvm: "accessible",
+                    ..State::default()
+                },
+                view,
+                SIZE,
+                env,
+            );
+            rt.frame(0.0);
+            for key in ["details", "theme", "details", "theme"] {
+                assert_eq!(shown(&rt, "messages").as_deref(), Some("Not connected"));
+                assert_eq!(shown(&rt, "calls").as_deref(), Some("Not available"));
+                rt.click(key);
+            }
+        }
     }
 
     #[test]

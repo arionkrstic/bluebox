@@ -1,11 +1,3 @@
-# Machine security | Default deny
-
-Treat every image, guest, tool result and imported file as untrusted. Trust a reviewed, updated driver and the host OS; do not claim a malware-analysis sandbox. Run under a standard user with a minimal device set. Default off: clipboard, drag/drop, shared folders, LAN bridging, USB, GPU passthrough, host secrets and SSH forwarding. A separate OS identity is necessary when the agent itself cannot be trusted on the host.
-
-Enforce the [access contract](AGENT-ACCESS.md) in the owner, not the UI. Verify local peer and enrolled capability on every action. Audit decision, opaque IDs, resource charge, result class and duration only; no command bodies, stdout, account names, host paths or key material. Provide a redacted preview before export. Protect private key handles through platform key storage. Require signed, versioned recipes; verify image and driver provenance before execution. Contain archive extraction and reject path escapes. No telemetry or public listeners by default.
-
-An unrestricted guest shell is not a safe way to expose a personal Messages session. Separate workloads. The remaining controls cover the optional messaging module.
-
 # Security and privacy model
 
 **Trust ends at the endpoint.** Apple transport protection does not protect plaintext once Messages, the helper or an authorized client can read it. The local OS and administrator remain trusted. Do not claim isolation from a compromised host or another process already able to inspect the same account.
@@ -23,3 +15,7 @@ An unrestricted guest shell is not a safe way to expose a personal Messages sess
 Store only protected cursors, keyed identifiers and short-lived operation outcomes. Minimize retained metadata; no normal message cache. Avoid shell interpolation. Offer structured stdin for sensitive sends; document that compatibility flags may appear in process lists or shell history. Limit crash collection and never submit it automatically.
 
 Logs use a fixed vocabulary of state codes, coarse duration buckets and build versions. No raw RPC, prompts, paths, addresses, message bodies, identities, screen pixels or attachment names. Diagnostics are rebuilt from an allowlist, previewed locally and exported only by choice. Seed redaction tests with synthetic canaries. Telemetry off; no Bluebox cloud dependency.
+
+## Agents and media
+
+No telemetry or provider by default. Even local tools require scoped, revocable access. Keep guest control private. Treat caller identities, incoming content and tool requests as untrusted. Separate setup, read, watch, send, attachment, call and camera grants. Prohibit routing across agents, clipboard forwarding and automatic recording. Model processing is optional external disclosure: explain provider terms, cost, buffered context, other processors and retention before consent. Never include audio, transcripts, video, recipient data, tokens or model payloads in diagnostics. Stop media on revocation. See [the call protocol](CALLS.md).

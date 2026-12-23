@@ -1,9 +1,3 @@
-# Recovery | Contain failure to one machine
-
-Reconcile each machine and volume independently. A missing disk, lost key or ambiguous writer blocks only affected jobs. Quarantine a duplicated identity; never auto-adopt an unknown process. A repeated create resumes the durable operation. An uncertain guest command requires reconciliation, not redispatch. On revocation close channels and revoke queued authority first; request shutdown only when allowed. At low space stop admissions across the pool and preserve the shutdown reserve.
-
-Recheck capabilities after sleep or a driver update. A detached viewer has no effect on runtime state. The following service-level recovery policies also apply to the optional Messages module; a headless Linux boot needs no desktop session.
-
 # Readiness and bounded recovery
 
 Report each dimension as confirmed, denied, unavailable, pending or unknown with observation time and epoch. A lower-layer failure invalidates downstream claims, not the user's configuration. Reads can remain usable when sends are denied.
