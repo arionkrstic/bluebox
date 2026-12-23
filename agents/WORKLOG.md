@@ -140,3 +140,15 @@
 - Evidence: New keyed assertion failed on baseline; Linux core 10 and UI-inclusive 13 passed after change. C04 source review and isolated X11 captures passed. See evidence/COMMUNICATIONS.md.
 - Blockers: No Windows UI, installed platform or communications proof.
 - Next: Verify R1.5 and R1.6 at mixed scales in a separate QA round. Use the 08e7b52 window for comparison.
+
+## 2026-12-22 · Q3.3 · Integrator · feat/native-motion · active
+- Work: Claimed finite native motion and reduced-motion checks.
+- Evidence: Clean cb53552 and SSD paths verified; M01 and M03 reviews scoped.
+- Blockers: UI behavior not yet exercised.
+- Next: Compare the same Rune interactions before and after.
+
+## 2026-12-22 · J3.1 · Integrator · feat/native-motion · active
+- Work: Claimed read-only setup discovery and offline client tests.
+- Evidence: Reviewed the offline experiment and CLI contract; M02 examines refusal paths.
+- Blockers: No real service or authorized provisioning.
+- Next: Reject unsupported routes and check the published stop result.

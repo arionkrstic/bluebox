@@ -39,3 +39,7 @@ All 15 assignments closed. B15 approved the exact source tree only. See the D1.5
 
 - E1.2 · Linux continuity observed; full protocol still open. E1.3 awaits a Windows 11 WHPX lab. Source-only preview; D1.6 not approved.
 - D1.4 · Integrator · docs/preview-verification · SECURITY.md, CONTRIBUTING.md and repository settings · required checks and private reporting enabled. Next: verify advisory delivery with an authorized reporter before release.
+
+## Native motion and offline discovery · feat/native-motion · active
+
+Integrator owns Q3.3 (src/bin/bluebox-ui.rs, design, evidence) and J3.1 (read-only setup discovery, tests, agent guide), plus records. Base cb53552. M01: motion review; M02: offline cases; M03: final diff review. Read-only, isolated. No runtime route. Next: run baseline and negative tests.
