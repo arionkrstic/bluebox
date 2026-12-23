@@ -49,6 +49,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.1 · done · Refocus the plan on one communications runtime, call targets and compact status design
 - [x] Q3.2 · done · Replace diagnostic cards with compact native Rune status and verify light and dark
 - [x] Q3.3 · done · Animate native controls and disclosure, verify settling and reduced motion
+- [x] Q3.4 · done · Explore a full desktop window, tab navigation and quick status in an offline design study
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -321,3 +322,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · J3.1 — Claimed read-only setup discovery and offline client tests.
 - 2026-12-22 · Q3.3 — Added hover and press feedback, turning icons and a short details reveal. Verified settling and reduced motion on Linux.
 - 2026-12-22 · J3.1 — Added read-only setup discovery and a synthetic replay test. Authenticated clients and durable checkpoints remain open.
+- 2026-12-22 · Q3.4 — Claimed a desktop window design study independent of the compact native build.
+- 2026-12-22 · Q3.4 — Added a [full-window study](docs/Bluebox-Window.html) with an illustrated display. The Rune build is unchanged.

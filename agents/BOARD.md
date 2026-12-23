@@ -44,3 +44,7 @@ All 15 assignments closed. B15 approved the exact source tree only. See the D1.5
 
 - Q3.3 · Integrator · Cargo.toml, Rune window, design and evidence. M01 recommended fixed status rows and atomic theme colors. M03 cleared the frozen source patch. Linux checks passed; next qualify native Windows rendering separately.
 - J3.1 · Integrator · CLI, tests and setup guide. M02 proposed static refusal and counted offline cases. M03 confirmed partial scope. No active assignments. Next claim: freeze checkpoint messages and drive two isolated clients through a test-only stdio owner. No live setup route.
+
+## Q3.4 · Desktop window · design/desktop-window · closed
+
+Integrator · docs/Bluebox-Window.html, design notes and records. Compact Rune build verified at 0b3ab49. No attached display or live permissions. Browser checks passed; see evidence/WINDOW.md. Next: review the layout before a Rune port. No active assignments.

@@ -17,6 +17,12 @@ Use a plain Rust state snapshot and keyed `view` returning Rune elements. Derive
 
 Start with a separate native viewer, never a simulated login. A future embedded display must prove origin, exclusive focus, no overlay injection, no shared clipboard and zero retained pixels. Isolate the viewer from messages and suspend automation. Advance on verified state changes without a completion button. Close an onboarding lease automatically only on positive evidence and safe input release; an explicit viewer stays open. Never rely on screen recognition of account state. The HTML studies are design artifacts, not application UI.
 
+## Full window study · not implemented in Rune
+
+Open [the interactive layout](Bluebox-Window.html) offline. The main window gives the display most of the space, with connection state and configuration alongside. On narrow windows those details move below. Desktop can hide or expand the illustration. Agents explains distinct permissions. Settings previews appearance and resource choices without applying them. Keep the compact surface for quick status from the tray, without guest pixels.
+
+A live implementation would attach only on request, release input and stop drawing on detach, and keep sign-in in the separate trusted viewer. The static landscape demonstrates layout only. See [study checks](../evidence/WINDOW.md).
+
 ## Compact status preview
 
 The [current window](../evidence/motion.png) keeps the two status rows and compact frame from the [first compact preview](../evidence/compact.png). The [older window](../evidence/window.png) is preserved. OpenCode’s desktop workspace uses Rune [74]; borrow its small type hierarchy, short rows and quiet surfaces, not its identity or editor layout. Keep our reviewed pin. No chat text, graph or machine switcher.

@@ -164,3 +164,15 @@
 - Evidence: 13 core tests passed, including two CLI discovery processes, override denial, replay, stale authority and a positive send counter. M03 confirmed this is partial coverage only.
 - Blockers: No authenticated stdio owner or durable checkpoint schema yet. No provisioning authority.
 - Next: Claim J3.1 and implement the offline two-client experiment in docs/TESTING.md. Rerun cargo test --locked --test checkpoint. Use cb53552 for the earlier CLI contract.
+
+## 2026-12-22 · Q3.4 · Integrator · design/desktop-window · active
+- Work: Claim a full desktop window concept without changing the native build.
+- Evidence: Reviewed 0b3ab49, compact captures and viewer boundaries; isolated SSD checkout.
+- Blockers: A real embedded viewer is not authorized or qualified.
+- Next: Exercise a self-contained illustration with tabs and quick status; no connection to a guest.
+
+## 2026-12-22 · Q3.4 · Integrator · design/desktop-window · done
+- Work: Separated the main desktop, agent access and settings from tray-style quick status. Kept the viewer illustrative only.
+- Evidence: Fixed detached dock during fit, viewport overflow and a malformed drawing constant. Syntax and offline browser checks passed; see evidence/WINDOW.md.
+- Blockers: None for the design study. A live embedded viewer still needs isolation proof; this does not replace the native build.
+- Next: Review docs/Bluebox-Window.html offline. Compare to evidence/motion.png before deciding whether to port the shell. Return to 0b3ab49 for the unchanged build.
