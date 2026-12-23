@@ -212,3 +212,9 @@
 - Evidence: Fixed extra margins from old shared selectors and an overplotted week. Linux Chromium verified paired averages, peak samples, timer ownership, simulated ring wrap and interaction checks. See evidence/RESOURCES.md.
 - Blockers: No actual attribution, native viewer, disk persistence, service or guest verification. The sample thresholds are not operating limits.
 - Next: Open docs/Bluebox-Resources.html offline. Review the native measurement plan before integration. The previous docs/Bluebox-Workspace.html is unchanged.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · active
+- Work: Claim the native resource and settings integration with distinct pane, collector and wiring ownership; reserve a frozen review.
+- Evidence: Clean design/desktop-window at 632f182da609087b5bfd738c736087652d8d03f1, tree 91cecdf9360ad5b2307e46b70383ffd60883a97c; resource visual reference blob ecdfe874ee32c225c5a81531db0d47cef8e87a55.
+- Blockers: Guest, Apple account, Windows native and live messaging checks are outside this isolated round.
+- Next: Establish locked Rust baselines; show unsupported features unavailable and keep published work on the return branch.

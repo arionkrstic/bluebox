@@ -295,6 +295,8 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 
 ## Progress
 
+- 2026-12-23 · Q3.7 — Claim the isolated native resource and settings integration; guest and communications gates remain blocked.
+
 - 2026-12-19 · P0.1 — Claimed the clean planning repository and contributor checks.
 - 2026-12-19 · P0.2 — Reviewed the reference and source snapshots against license and messaging boundaries.
 - 2026-12-19 · P0.1 — Completed local progress controls and recorded the candidate dependency lock.
