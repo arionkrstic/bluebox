@@ -48,3 +48,7 @@ All 15 assignments closed. B15 approved the exact source tree only. See the D1.5
 ## Q3.4 · Desktop window · design/desktop-window · closed
 
 Integrator · docs/Bluebox-Window.html, design notes and records. Compact Rune build verified at 0b3ab49. No attached display or live permissions. Browser checks passed; see evidence/WINDOW.md. Next: review the layout before a Rune port. No active assignments.
+
+## Q3.5 · Four-tab workspace · design/desktop-window · closed
+
+Integrator · docs/Bluebox-Workspace.html, design notes, tests and records. Q3.4 verified at 8b59698. No guest, network or native changes. Browser checks passed (evidence/WORKSPACE.md). Next: evaluate the Rust shell with an isolated surface before any native display integration. No assignments open for Q3.5.

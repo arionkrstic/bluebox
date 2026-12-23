@@ -1,6 +1,19 @@
 # Rune interface and interaction model
 
-**A status window first.** One quiet title bar, a status symbol plus text, a short consequence and the next useful action. No chat previews, device dashboard or live statistics. Show connection and actual message proof separately. The tray menu opens Bluebox, starts or stops, restarts with confirmation, opens macOS, opens settings and quits the manager without stopping the runtime.
+## Main window · current design direction
+
+Open [the four-tab study](Bluebox-Workspace.html) locally. It is a standalone drawing and interaction reference, not a webview to ship. Keep the native Rust app small. No bottom strip, guest thumbnails, message previews or perpetual UI animations. Use a short tab bar, visible names for the four destinations and labeled icons with hover and keyboard hints for secondary actions.
+
+- **Display:** only the guest surface, fit and focus actions in the header. Require a local native surface, not VNC. No transport has qualified yet. On tab exit, minimize, sleep or lost authority, release input, stop frame delivery, cancel repaint work, discard buffers and tear down the display lease. Never stop the communications service as a side effect. On return require a fresh authorized frame. Prove zero hidden frame delivery and idle wakeups from the viewer on each platform; hiding a widget is insufficient.
+- **Info:** draw bounded CPU, resident memory and disk I/O history only here. Label the scope and observation window, keep unknown values distinct from zero and never extrapolate missing samples. Separate health from communication readiness. Reveal identifiers and port numbers on hover or keyboard focus; copy only on explicit action. The arrow opens the matching group in Settings.
+- **Settings:** separate immediate preferences from pending restart changes. Validate ports and confirm restart. Model and serial selectors here are illustrative fixtures only, not permission to alter an enrolled identity.
+- **Agents:** deny by default. Keep runtime control, diagnostics, monitoring, replies, call audio and camera separate. Scope and expire each grant. The study can only review and clear drafts. It grants nothing.
+
+Select the wordmark to compare Relay, Fold, Echo and Current. The [browser checks](../evidence/WORKSPACE.md) do not measure native resource use.
+
+## Compact status surface · existing native preview
+
+**Quick status only.** One quiet title bar, a status symbol plus text, a short consequence and the next useful action. No chat previews, device dashboard or live statistics. Show connection and actual message proof separately. The tray menu opens Bluebox, starts or stops, restarts with confirmation, opens macOS, opens settings and quits the manager without stopping the runtime.
 
 ## Native implementation plan
 
@@ -17,7 +30,7 @@ Use a plain Rust state snapshot and keyed `view` returning Rune elements. Derive
 
 Start with a separate native viewer, never a simulated login. A future embedded display must prove origin, exclusive focus, no overlay injection, no shared clipboard and zero retained pixels. Isolate the viewer from messages and suspend automation. Advance on verified state changes without a completion button. Close an onboarding lease automatically only on positive evidence and safe input release; an explicit viewer stays open. Never rely on screen recognition of account state. The HTML studies are design artifacts, not application UI.
 
-## Full window study · not implemented in Rune
+## Earlier three-tab study · superseded, not implemented in Rune
 
 Open [the interactive layout](Bluebox-Window.html) offline. The main window gives the display most of the space, with connection state and configuration alongside. On narrow windows those details move below. Desktop can hide or expand the illustration. Agents explains distinct permissions. Settings previews appearance and resource choices without applying them. Keep the compact surface for quick status from the tray, without guest pixels.
 

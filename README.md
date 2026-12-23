@@ -15,6 +15,8 @@
 - **Personal agents.** Let an approved agent guide setup with local MCP, never a shell or Apple credentials.
 - **[FaceTime Audio and Video](docs/CALLS.md).** Talk to an agent and optionally show it something. Camera off means no new video to the model. A supported FaceTime media path is not established.
 
+**[Four-tab design study](docs/Bluebox-Workspace.html)** · Open offline for the proposed desktop layout with illustrative data. It does not connect to the Rust executable.
+
 ## Try the preview
 
 From a source checkout with a current Rust toolchain and Git (tested on Linux x86-64):
@@ -50,6 +52,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.2 · done · Replace diagnostic cards with compact native Rune status and verify light and dark
 - [x] Q3.3 · done · Animate native controls and disclosure, verify settling and reduced motion
 - [x] Q3.4 · done · Explore a full desktop window, tab navigation and quick status in an offline design study
+- [x] Q3.5 · done · Verify the four-tab workspace study, viewer teardown and sample resource graphs
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -324,3 +327,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · J3.1 — Added read-only setup discovery and a synthetic replay test. Authenticated clients and durable checkpoints remain open.
 - 2026-12-22 · Q3.4 — Claimed a desktop window design study independent of the compact native build.
 - 2026-12-22 · Q3.4 — Added a [full-window study](docs/Bluebox-Window.html) with an illustrated display. The Rune build is unchanged.
+- 2026-12-22 · Q3.5 — Claimed a display-first workspace study with four tabs and alternate marks.
+- 2026-12-23 · Q3.5 — Verified [four-tab interactions](evidence/WORKSPACE.md), illustrated display teardown, sample charts and four logo options. No native changes.

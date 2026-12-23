@@ -176,3 +176,15 @@
 - Evidence: Fixed detached dock during fit, viewport overflow and a malformed drawing constant. Syntax and offline browser checks passed; see evidence/WINDOW.md.
 - Blockers: None for the design study. A live embedded viewer still needs isolation proof; this does not replace the native build.
 - Next: Review docs/Bluebox-Window.html offline. Compare to evidence/motion.png before deciding whether to port the shell. Return to 0b3ab49 for the unchanged build.
+
+## 2026-12-22 · Q3.5 · Integrator · design/desktop-window · active
+- Work: Claim a four-tab layout, low-overhead display behavior, Info charts and new logo studies.
+- Evidence: Checked previous desktop study, display trust boundary and SSD storage.
+- Blockers: No live viewer, guest data, ports or agents in the study.
+- Next: Exercise the offline mockup and compare against the earlier three-tab file.
+
+## 2026-12-23 · Q3.5 · Integrator · design/desktop-window · done
+- Work: Preserve Q3.4, add a short four-tab header, display lifecycle, sample charts, linked settings, scoped drafts and four marks. Keep the study out of the runtime.
+- Evidence: Fixed 18 px of excess scroll at 1100 × 704. Verified the revised layout, teardown, synthetic averages, masked copy payloads and restart validation in Linux Chromium. See evidence/WORKSPACE.md.
+- Blockers: No native embedded surface, telemetry, agent server or operating system changes tested or delivered by this study.
+- Next: Open docs/Bluebox-Workspace.html offline; compare the logo choices. Before integration measure an isolated non-VNC Rust surface across detach and return. For the earlier design use docs/Bluebox-Window.html at 8b59698.

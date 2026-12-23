@@ -23,6 +23,7 @@
 - docs/PLAN.md → decision summary; docs/DECISIONS.md → G1 rights, versions and scope. ROADMAP.md → sequencing plus A1 voice decision. docs/SOURCES.md → numbered references across documents.
 - docs/REFERENCE.md → prior architecture and Windows failures. evidence/REFERENCE.md → bounded Linux resource sample. docs/UPSTREAM.md → alternatives, dependency and imessage-box review.
 - docs/ARCHITECTURE.md → H1, L1, W1 and N1 ownership, IPC and display lease. docs/INSTALLATION.md → V1 stages. docs/DETECTION.md → S1 state machines and capability matrix. docs/RECOVERY.md → F1 response rules.
+- docs/Bluebox-Workspace.html → Q3.5 four-tab study, sample charts, draft permissions and inline logo alternatives. Open offline; checks in evidence/WORKSPACE.md.
 - docs/Bluebox-Window.html → Q3.4 desktop design only. Open offline; see evidence/WINDOW.md for browser checks.
 - docs/Bluebox-studies.html → earlier R1 messaging study only. Open offline; choose a state and theme. The illustrative controls have no runtime access.
 - docs/MESSAGING.md → M1 / C1 CLI, stream, staging and uncertain delivery. docs/SECURITY.md → privacy and grants. docs/TESTING.md → E1 fixture and T1 budgets. docs/RELEASE.md → D1 packaging and removal.
