@@ -1,5 +1,7 @@
 # First experiment · Can an agent stop at the right time?
 
+**Partial coverage.** `cargo test --locked --test checkpoint` launches the real CLI twice for discovery. The rest is a separate in-memory experiment, not a client transport. See [results and gaps](../evidence/MOTION.md). The full acceptance target follows.
+
 Build a disposable, offline stdio client and in-memory checkpoint fixture against [the proposed contract](AGENT-ACCESS.md). No account, guest, microphone, real provider or network. Fix a fake clock and two distinct local client identities. Count every attempted download, mutation and dispatch at the receiving boundary.
 
 1. Present an ineligible platform. Expect `platform_not_authorized`, no mutation and zero download attempts. A superficially healthy accelerator must not change the result.

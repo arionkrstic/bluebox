@@ -11,7 +11,7 @@ ui = ["dep:rune"]
 qa = ["ui", "rune/tooling"]
 
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "2d290c880c392249b4452c8865fdda2c8ea63514", optional = true, default-features = false, features = ["embedded-sans", "x11", "cpu-boot", "a11y-tree"] }
+rune = { git = "https://github.com/anomalyco/rune", rev = "2d290c880c392249b4452c8865fdda2c8ea63514", optional = true, default-features = false, features = ["embedded-sans", "x11", "cpu-boot", "a11y-tree", "icons"] }
 
 [[bin]]
 name = "bluebox-ui"

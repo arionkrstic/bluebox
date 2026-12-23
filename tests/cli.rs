@@ -54,3 +54,28 @@ fn unsupported_command_does_not_echo_arguments() {
         assert!(!stderr.contains(arg));
     }
 }
+
+#[test]
+fn setup_discovery_stops_without_accepting_overrides() {
+    let out = bluebox(&["setup-status", "--json"]);
+    assert!(out.status.success() && out.stderr.is_empty());
+    assert_eq!(
+        String::from_utf8(out.stdout).unwrap().trim_end(),
+        r#"{"version":1,"state":"blocked","reason":"platform_not_authorized","actor":"operator","next":"stop","generation":null,"evidence_expires_at":null}"#
+    );
+    assert!(
+        bluebox(&["--help"])
+            .stdout
+            .windows(12)
+            .any(|s| s == b"setup-status")
+    );
+    let human = bluebox(&["setup-status"]);
+    assert!(human.status.success() && human.stderr.is_empty());
+    assert!(String::from_utf8(human.stdout).unwrap().contains("Stop"));
+    for extra in ["--eligible", "--json", "synthetic-canary"] {
+        let out = bluebox(&["setup-status", "--json", extra]);
+        assert_eq!(out.status.code(), Some(2));
+        assert!(out.stdout.is_empty());
+        assert!(!String::from_utf8(out.stderr).unwrap().contains("canary"));
+    }
+}

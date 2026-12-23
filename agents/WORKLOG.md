@@ -152,3 +152,15 @@
 - Evidence: Reviewed the offline experiment and CLI contract; M02 examines refusal paths.
 - Blockers: No real service or authorized provisioning.
 - Next: Reject unsupported routes and check the published stop result.
+
+## 2026-12-22 · Q3.3 · Integrator · feat/native-motion · done
+- Work: Added bounded Rune hover, press, icon turns and incoming disclosure. M01 advised fixed anchors and instantaneous theme colors. Blank glyphs in native frames required enabling icons; switched to glyph-specific rotation.
+- Evidence: M03 cleared frozen source only. Formatting, 19 UI-enabled tests, native build and isolated Linux capture passed. Reduced-motion probe settled on release. See evidence/MOTION.md.
+- Blockers: None for the preview scope. Native Windows, system preference delivery and packaged accessibility remain unverified.
+- Next: Repeat both themes and disclosure on an isolated Windows host. For comparison use the preserved compact source at cb53552.
+
+## 2026-12-22 · J3.1 · Integrator · feat/native-motion · paused
+- Work: Implemented static setup-status refusal and separate synthetic checkpoint cases per M02. Kept all simulated eligibility and effects out of production.
+- Evidence: 13 core tests passed, including two CLI discovery processes, override denial, replay, stale authority and a positive send counter. M03 confirmed this is partial coverage only.
+- Blockers: No authenticated stdio owner or durable checkpoint schema yet. No provisioning authority.
+- Next: Claim J3.1 and implement the offline two-client experiment in docs/TESTING.md. Rerun cargo test --locked --test checkpoint. Use cb53552 for the earlier CLI contract.

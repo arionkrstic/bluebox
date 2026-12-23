@@ -4,7 +4,7 @@
 
 **Source preview only.** The native Rune window and Rust CLI show host diagnostics. No installer, guest provisioning, message access, MCP server or calling yet. The proposed no-Mac route is [blocked by the standard terms we reviewed](docs/DECISIONS.md). No Apple software is included.
 
-![Native Rune preview on Linux, light and dark](evidence/compact.png)
+![Native Rune preview on Linux, light and dark](evidence/motion.png)
 
 [Plan](docs/PLAN.md) · [Alternatives](docs/COMPARISON.md) · [Host and version checks](docs/PLATFORMS.md) · [Agent setup](docs/AGENT-ACCESS.md) · [Live roadmap](#live-roadmap)
 
@@ -22,6 +22,7 @@ From a source checkout with a current Rust toolchain and Git (tested on Linux x8
 ```sh
 cargo run --locked -- doctor
 cargo run --locked -- status --json
+cargo run --locked -- setup-status --json
 cargo run --locked --features ui --bin bluebox-ui
 ```
 
@@ -31,8 +32,9 @@ The CLI has no third-party runtime dependency. Cargo may fetch the locked option
 |---|---|
 | `bluebox doctor [--json]` | Can this process open the Linux KVM device? This does not test acceleration. Other platforms report `unsupported` for this probe. |
 | `bluebox status [--json]` | Reports the limits of this build: runtime `unavailable`, messaging `unknown`. Not a scan for personal VMs. |
+| `bluebox setup-status [--json]` | Always reports `blocked` and `stop` in this build. No probe, download or guest access. |
 
-JSON version 1; exit 0 means the query ran, not that messaging works. Unknown commands exit 2 without repeating arguments. [Validation](evidence/HOST.md) · [Disposable Linux experiment](evidence/LAB.md)
+JSON version 1; exit 0 means the query ran, not that messaging works. Unknown commands exit 2 without repeating arguments. [Motion and setup checks](evidence/MOTION.md) · [Host validation](evidence/HOST.md) · [Disposable Linux experiment](evidence/LAB.md)
 
 [Architecture](docs/ARCHITECTURE.md) · [Setup](docs/INSTALLATION.md) · [Storage](docs/STORAGE.md) · [Design](docs/DESIGN.md) · [Testing](docs/TESTING.md) · [Delivery order](ROADMAP.md) · [Sources](docs/SOURCES.md)
 
@@ -42,12 +44,11 @@ JSON version 1; exit 0 means the query ran, not that messaging works. Unknown co
 
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
-### Q3 · Communications refocus · active
+### Q3 · Communications refocus · done
 
 - [x] Q3.1 · done · Refocus the plan on one communications runtime, call targets and compact status design
 - [x] Q3.2 · done · Replace diagnostic cards with compact native Rune status and verify light and dark
-
-- [ ] Q3.3 · active · Animate native controls and disclosure, verify settling and reduced motion
+- [x] Q3.3 · done · Animate native controls and disclosure, verify settling and reduced motion
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -58,9 +59,9 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [ ] G1.5 · unverified · Clear name, trademarks and public-source scope before publication
 - [x] G1.6 · done · Approve original study and its limited experiment boundaries
 
-### J3 · Agent-guided setup without a shell · active
+### J3 · Agent-guided setup without a shell · ready
 
-- [ ] J3.1 · active · Freeze discovery, checkpoint and next-action schemas; run two offline clients
+- [ ] J3.1 · ready · Freeze discovery, checkpoint and next-action schemas; run two offline clients
 - [ ] J3.2 · blocked · Enforce identity, narrow grants, explicit local consent and live revocation
 - [ ] J3.3 · blocked · Reconcile replay, cancellation, epoch changes and interrupted setup
 - [ ] J3.4 · blocked · Pause at sign-in, permissions or ineligible host without capturing private input
@@ -318,3 +319,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · Q3.2 — Prepared a compact Rune source preview with separate iMessage and FaceTime labels, preserving the previous window.
 - 2026-12-22 · Q3.3 — Claimed finite native motion and reduced-motion checks.
 - 2026-12-22 · J3.1 — Claimed read-only setup discovery and offline client tests.
+- 2026-12-22 · Q3.3 — Added hover and press feedback, turning icons and a short details reveal. Verified settling and reduced motion on Linux.
+- 2026-12-22 · J3.1 — Added read-only setup discovery and a synthetic replay test. Authenticated clients and durable checkpoints remain open.

@@ -2,6 +2,7 @@
 pub enum Command {
     Status(bool),
     Doctor(bool),
+    SetupStatus(bool),
     Help,
 }
 
@@ -14,6 +15,7 @@ pub fn parse(args: &[String]) -> Option<Command> {
     };
     match verb.as_str() {
         "status" => Some(Command::Status(json)),
+        "setup-status" => Some(Command::SetupStatus(json)),
         "doctor" => Some(Command::Doctor(json)),
         "help" | "--help" if !json => Some(Command::Help),
         _ => None,

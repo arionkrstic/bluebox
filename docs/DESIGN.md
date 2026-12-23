@@ -19,7 +19,9 @@ Start with a separate native viewer, never a simulated login. A future embedded 
 
 ## Compact status preview
 
-The [native captures](../evidence/compact.png) replace a large heading, card and toggle with two aligned status rows, an outlined mark, a mode action and a disclosure. The [older window](../evidence/window.png) is preserved. OpenCode’s desktop workspace uses Rune [74]; borrow its small type hierarchy, short rows and quiet surfaces, not its identity or editor layout. Keep our reviewed pin. No chat text, graph or machine switcher.
+The [current window](../evidence/motion.png) keeps the two status rows and compact frame from the [first compact preview](../evidence/compact.png). The [older window](../evidence/window.png) is preserved. OpenCode’s desktop workspace uses Rune [74]; borrow its small type hierarchy, short rows and quiet surfaces, not its identity or editor layout. Keep our reviewed pin. No chat text, graph or machine switcher.
+
+Keep the status rows still. Tint controls on hover and compress them to 96% on press. Turn only the glyphs, not their labels. Reveal the incoming note or details from 5 pixels below with a fade; discard the outgoing text immediately so a reversal never stacks two readings. Switch theme colors together for contrast. Reduced motion removes the offset, fade and press depth and commits toggles immediately. No idle loop. See [native checks](../evidence/MOTION.md).
 
 | Future situation | Primary information and action |
 |---|---|

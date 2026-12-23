@@ -5,7 +5,7 @@ use args::Command::*;
 use bluebox::{STATUS, host};
 use std::{env, process::ExitCode};
 
-const USAGE: &str = "Usage: bluebox status|doctor [--json]";
+const USAGE: &str = "Usage: bluebox status|doctor|setup-status [--json]";
 
 fn main() -> ExitCode {
     let args: Vec<_> = env::args_os()
@@ -22,6 +22,13 @@ fn main() -> ExitCode {
             "KVM access: {}\nDevice access alone does not establish guest support.",
             host::kvm()
         ),
+        // This build has no approved route. Do not probe devices, accounts or a guest.
+        Some(SetupStatus(true)) => println!(
+            r#"{{"version":1,"state":"blocked","reason":"platform_not_authorized","actor":"operator","next":"stop","generation":null,"evidence_expires_at":null}}"#
+        ),
+        Some(SetupStatus(false)) => {
+            println!("Stop: this preview has no authorized setup route. Nothing was downloaded.")
+        }
         Some(Help) => println!("{USAGE}"),
         None => {
             eprintln!("{USAGE}");

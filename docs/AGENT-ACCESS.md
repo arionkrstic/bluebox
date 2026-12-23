@@ -1,6 +1,12 @@
 # Agent setup guide · proposed MCP contract
 
-**No MCP server ships yet.** The public preview offers only diagnostics; use `bluebox doctor --json` and `bluebox status --json`. An agent reading this today must report the limitation and stop. Do not provision anything by hand.
+**No MCP server ships yet.** Run `bluebox setup-status --json` for read-only discovery in this source preview. Exit 0 means the query ran. This build always returns:
+
+```json
+{"version":1,"state":"blocked","reason":"platform_not_authorized","actor":"operator","next":"stop","generation":null,"evidence_expires_at":null}
+```
+
+Report the limitation and stop. There is no live generation or evidence to reuse. Do not retry, request account details or provision manually. `doctor` and `status` are diagnostics, not authorization. The interface below is proposed, not callable.
 
 ## Instructions to ship at discovery
 
