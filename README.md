@@ -52,6 +52,8 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 
 - [ ] Q3.1 · active · Restore a single communications runtime, call targets and compact status design
 
+- [ ] Q3.2 · active · Replace diagnostic cards with compact native Rune status and verify light and dark
+
 ### B2 · Reuse before building · ready
 
 - [x] B2.1 · done · Replan local machines, host support and delegated access
@@ -285,3 +287,4 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · B2.1 — Claimed the multi-host, multi-guest redesign and comparison with existing tools.
 - 2026-12-22 · B2.1 — Reframed Bluebox around personal and agent VMs, with firmware guidance, storage budgets and an engine comparison before implementation.
 - 2026-12-22 · Q3.1 — Claimed a communications-only plan and archived the prior UI baseline.
+- 2026-12-22 · Q3.1 — Closed C01–C03 design reads; claimed the compact native preview under Q3.2.

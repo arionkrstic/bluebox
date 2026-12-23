@@ -125,3 +125,8 @@
 - Evidence: Verified the v02 history tag at 08e7b52; assigned three independent design checks.
 - Blockers: No authorization for live accounts, calls, machine changes or release.
 - Next: Review supported interfaces and scoped agent guidance; verify the design and all retained IDs.
+## 2026-12-22 · Q3.1 · Integrator · docs/communications · active
+- Work: Closed C01–C03 design reads; claimed the compact native preview under Q3.2.
+- Evidence: Three independent reviews on 5aec0af: require sender counters, measured tiers and revocable grants. Baseline Linux UI suite passed 12 tests.
+- Blockers: No supported FaceTime endpoint established.
+- Next: Run the native channel disclosure regression, inspect isolated renders and reconcile the roadmap.

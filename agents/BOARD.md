@@ -15,6 +15,8 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 
 Integrator owns README, ROADMAP, agents, docs and evidence. Start from 08e7b52; retain preview sources and earlier study. Verify roadmap continuity, mockup and gates. Independent read-only checks: C01 → A1 media failure cases; C02 → S1 releases and memory; C03 → J3 setup and access. No guest or personal data access.
 
+Q3.2 · Integrator · docs/communications · src/bin/bluebox-ui.rs, evidence, docs and map. Keep diagnostics read-only. C04 reviews frozen native source and tests. Next: require independent channel labels with or without details.
+
 ## Preview assignment ledger
 
 All 15 assignments closed. B15 approved the exact source tree only. See the D1.5 record and [host evidence](../evidence/HOST.md). No remaining preview claims. Future work uses a short branch, the progress hook and verified GitHub checks.
