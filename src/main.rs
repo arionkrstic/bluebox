@@ -2,7 +2,11 @@
 
 mod args;
 use args::Command::*;
-use bluebox::{STATUS, host};
+use bluebox::{
+    MESSAGING_STATUS, STATUS,
+    desktop::{Capability, Desktop},
+    host,
+};
 use std::{env, process::ExitCode};
 
 const USAGE: &str = "Usage: bluebox status|doctor|setup-status [--json]";
@@ -14,9 +18,9 @@ fn main() -> ExitCode {
         .collect();
     match args::parse(&args) {
         Some(Status(true)) => {
-            println!(r#"{{"version":1,"runtime":"{STATUS}","messaging":"unknown"}}"#)
+            println!(r#"{{"version":1,"runtime":"{STATUS}","messaging":"{MESSAGING_STATUS}"}}"#)
         }
-        Some(Status(false)) => println!("Runtime: {STATUS}\niMessage: unknown"),
+        Some(Status(false)) => println!("Runtime: {STATUS}\niMessage: {MESSAGING_STATUS}"),
         Some(Doctor(true)) => println!(r#"{{"version":1,"kvm":"{}"}}"#, host::kvm()),
         Some(Doctor(false)) => println!(
             "KVM access: {}\nDevice access alone does not establish guest support.",
@@ -24,7 +28,8 @@ fn main() -> ExitCode {
         ),
         // This build has no approved route. Do not probe devices, accounts or a guest.
         Some(SetupStatus(true)) => println!(
-            r#"{{"version":1,"state":"blocked","reason":"platform_not_authorized","actor":"operator","next":"stop","generation":null,"evidence_expires_at":null}}"#
+            r#"{{"version":1,"state":"blocked","reason":"{}","actor":"operator","next":"stop","generation":null,"evidence_expires_at":null}}"#,
+            Desktop::refusal(Capability::RuntimeManagement).code
         ),
         Some(SetupStatus(false)) => {
             println!("Stop: this preview has no authorized setup route. Nothing was downloaded.")

@@ -2,9 +2,9 @@
 
 **A small, local-first iMessage utility for Linux and Windows.** The goal is to sign in through macOS once, close the window and keep messaging. One managed runtime, not a general VM manager. No Bluebox account or AI subscription required.
 
-**Source preview only.** The native Rune window and Rust CLI show host diagnostics. No installer, guest provisioning, message access, MCP server or calling yet. The proposed no-Mac route is [blocked by the standard terms we reviewed](docs/DECISIONS.md). No Apple software is included.
+**Source preview only.** The native Rune window now has Display, Info, Settings and Agents. Info reads supported local resource counters; the CLI still reports the same host and setup diagnostics. No installer, guest provisioning, message access, MCP server or calling yet. The proposed no-Mac route is [blocked by the standard terms we reviewed](docs/DECISIONS.md). No Apple software is included.
 
-![Native Rune preview on Linux, light and dark](evidence/motion.png)
+![Earlier compact Rune preview on Linux, light and dark](evidence/motion.png)
 
 [Plan](docs/PLAN.md) · [Alternatives](docs/COMPARISON.md) · [Host and version checks](docs/PLATFORMS.md) · [Agent setup](docs/AGENT-ACCESS.md) · [Live roadmap](#live-roadmap)
 
@@ -15,7 +15,7 @@
 - **Personal agents.** Let an approved agent guide setup with local MCP, never a shell or Apple credentials.
 - **[FaceTime Audio and Video](docs/CALLS.md).** Talk to an agent and optionally show it something. Camera off means no new video to the model. A supported FaceTime media path is not established.
 
-**[Four-tab resource study](docs/Bluebox-Resources.html)** · Open offline for the proposed desktop layout with illustrative data. It does not connect to the Rust executable.
+**[Native integration and test evidence](evidence/NATIVE-INTEGRATION.md)** · The [resource study](docs/Bluebox-Resources.html) is the visual reference, not an embedded browser. Its sample history and guest illustration never enter the executable.
 
 ## Try the preview
 
@@ -36,6 +36,10 @@ The CLI has no third-party runtime dependency. Cargo may fetch the locked option
 | `bluebox status [--json]` | Reports the limits of this build: runtime `unavailable`, messaging `unknown`. Not a scan for personal VMs. |
 | `bluebox setup-status [--json]` | Always reports `blocked` and `stop` in this build. No probe, download or guest access. |
 
+In the app, **Info** shows Linux window-process and host measurements when available. CPU, disk and network rates need two suitable observations. Unknown is not zero. Choose a graph to inspect recent seconds or minute summaries; Escape returns to its card. Sampling pauses when Rune reports the window hidden or Info is not selected. Repeated refreshes wait for a full measurement interval. A backward system-clock change starts a fresh history window. History is session-only. Windows resource collectors are not implemented.
+
+**Display** has no connected guest or pixels. **Settings** can save local appearance and an optional resource/port proposal; saving neither applies settings to a runtime nor binds ports. **Agents** lets you review separate in-memory permission drafts. No draft links a client or grants access. An unsupported or externally changed settings file is preserved. If another Bluebox window saves first, reopen before applying your change.
+
 JSON version 1; exit 0 means the query ran, not that messaging works. Unknown commands exit 2 without repeating arguments. [Motion and setup checks](evidence/MOTION.md) · [Host validation](evidence/HOST.md) · [Disposable Linux experiment](evidence/LAB.md)
 
 [Architecture](docs/ARCHITECTURE.md) · [Setup](docs/INSTALLATION.md) · [Storage](docs/STORAGE.md) · [Design](docs/DESIGN.md) · [Testing](docs/TESTING.md) · [Delivery order](ROADMAP.md) · [Sources](docs/SOURCES.md)
@@ -54,7 +58,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.4 · done · Explore a full desktop window, tab navigation and quick status in an offline design study
 - [x] Q3.5 · done · Verify the four-tab workspace study, viewer teardown and sample resource graphs
 - [x] Q3.6 · done · Draw and check two cube lettering studies
-- [x] Q3.7 · done · Verify a resource-first Info tab and box logo studies
+- [x] Q3.7 · done · Verify a resource-first Info tab and box logo studies; integrate the offline native desktop slice
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -294,6 +298,14 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 </details>
 
 ## Progress
+
+- 2026-12-23 · Q3.7 — Release the reviewed offline integration to the return branch after the owner approved account attribution. No change to application code or test fixtures since review.
+
+- 2026-12-23 · Q3.7 — Independently rechecked the native integration: 45 locked Linux tests, 71 with UI, Linux native link and Windows MSVC cross-type check. [Scope and evidence](evidence/NATIVE-INTEGRATION.md).
+
+- 2026-12-23 · Q3.7 — Apply the independent-review corrections for settings conflicts, chart sampling and unsupported platforms; final verification pending.
+
+- 2026-12-23 · Q3.7 — Wire four native panes to real offline application facts, local settings and bounded observations; independent acceptance pending.
 
 - 2026-12-23 · Q3.7 — Locked Linux baseline passed: 13 CLI/library and 19 UI-feature tests; native integration in progress.
 

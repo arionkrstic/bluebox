@@ -61,6 +61,6 @@ Integrator · docs/marks, design records. Base ba4f359. Compare a folded B and r
 
 Integrator · docs/Bluebox-Resources.html, design notes, evidence and records. Base 93513ea. Passed paired sample history, spike grouping, expansion and mark checks (evidence/RESOURCES.md). Next: qualify attribution separately before native telemetry. No host, runtime or guest access.
 
-## Q3.7 · Native integration · dot/bluebox-integration-r1 · active
+## Q3.7 · Native integration · dot/bluebox-integration-r1 · done (offline)
 
-Bluebox Contributor · native Rust entry point, Rune panes, resource fixtures, safe local preferences, records. Verified exact resource-design source. Locked baseline: 13 default and 19 UI-feature tests. Next: integrate the offline vertical slice and independently review. No guest or account actions.
+Bluebox Contributor · native Rust entry point, Rune panes, resource fixtures, safe local preferences, records. Verified exact resource-design source. Locked baseline: 13 default and 19 UI-feature tests. Independent findings resolved. Exact Linux suites 45 / 71, native link and Windows cross-check passed. The owner cleared account attribution for the separate return branch; keep main and the design branch unchanged. See evidence/NATIVE-INTEGRATION.md. No guest or account actions.

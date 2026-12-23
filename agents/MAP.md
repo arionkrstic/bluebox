@@ -9,7 +9,7 @@
 - Cargo.toml and Cargo.lock: one Rust package, CLI by default; `ui` enables native Rune, `qa` adds tooling only for developer captures. No guest binary or service.
 - src/main.rs and src/args.rs: C1.1 and J3.1, query dispatch and exact syntax. tests/cli.rs: subprocess output and error contract. tests/checkpoint.rs: two discovery processes and a separate synthetic checkpoint model (`cargo test --locked --test checkpoint`). `cargo test --locked`.
 - src/lib.rs and src/host.rs: build status and L1.1 process-local KVM open. src/evidence.rs: S1.1 epoch, validity window and explicit invalidation; not wired to a helper.
-- src/bin/bluebox-ui.rs: Q3.3 and R1.1–R1.3, `view`, `State`, launch-time KVM and keyed interaction tests. `cargo test --locked --features ui`.
+- src/bin/bluebox-ui.rs: native entry, launch-time KVM observation, tab selection, preference storage and visible-window sampling. Historic compact preview images are not screenshots of this version.
 - evidence/HOST.md and evidence/window.png (v02), evidence/compact.png and evidence/COMMUNICATIONS.md (Q3.2), evidence/motion.png and evidence/MOTION.md (Q3.3 and J3.1): scope and actual renders. evidence/LAB.md: E1.1, E1.2, E1.4, H1.2 findings from an external lab, not shipped runtime code. .github/workflows/progress.yml: record guard and host checks.
 
 ## Single communications runtime
@@ -30,3 +30,13 @@
 - evidence/REVIEW.md → P0.5 document and mockup checks, scope limits and reproduction criteria. A1.1–A1.5 are in README.md; docs/CALLS.md defines both call boundaries.
 - docs/marks/ → standalone cube lettering candidates. See evidence/MARKS.md for vector and render checks.
 - docs/Bluebox-Resources.html → Q3.7 Info study with inline box marks and simulated history. Open offline; evidence/RESOURCES.md describes checks.
+
+
+## Four-tab native desktop
+
+- `src/desktop.rs`: shared tab and refusal model. `src/lib.rs` exports unchanged runtime/messaging state for the CLI and window; `tests/desktop.rs` compares these boundaries to the executable.
+- `src/resources.rs`: bounded Linux process and host counters, safe per-field fallbacks, baseline validation and fixtures. `src/history.rs`: 15-minute raw buffer and week of minute summaries/peaks; gap, coverage and event tests.
+- `src/preferences.rs`: strict local preference document, explicit save and atomic replacement; per-client draft scope/expiry never becomes authority. Filesystem fixtures operate in temporary directories.
+- `src/bin/desktop/shell.rs`: responsive keyed Rune navigation and unavailable Display. `src/bin/desktop/info.rs`: native plots, ranges, focus/hover, event inspection and machine diagnostics. `src/bin/desktop/preferences.rs`: native Settings and Agents, isolated drafts, validation and concealment.
+- `src/bin/desktop/sampling.rs`: bounded passively waiting sampler, accepting results only for the current Info session. `src/bin/desktop/acceptance.rs`: native app interactions, visibility/pause/stale reads, reduced motion, file failure and permission refusal.
+- `cargo test --locked` and `cargo test --locked --features ui`; `cargo build --locked --features ui --bin bluebox-ui`. [Commands, supported observations and limits](../evidence/NATIVE-INTEGRATION.md).

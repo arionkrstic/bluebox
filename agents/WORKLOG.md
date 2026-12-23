@@ -224,3 +224,27 @@
 - Evidence: Rust 1.100.1, cargo fmt, 13 locked default tests, 19 locked UI-feature tests and progress fixtures passed on Linux. The first link exhausted RAM storage; an isolated single-job retry passed after scratch recovery.
 - Blockers: No Windows desktop or live runtime approved.
 - Next: Integrate native panes and actual local model state; drive offline negative cases and freeze for independent review.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · active
+- Work: Integrate native Rune panes, bounded resource sampling, local preferences and shared CLI refusal without a guest service.
+- Evidence: Local signed-off owners ran collector, native menu, history, preferences and integrated Rust/Rune fixtures; aggregate verification of the frozen candidate begins.
+- Blockers: Live VM and platform authorization remain out of scope, and Windows native checks are not available.
+- Next: Review all frozen paths independently, run exact Linux and cross-target checks, resolve blockers, then publish only the return branch.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · active
+- Work: Reject stale preference writes, distinguish file replacement from durability, reset trusted backwards clock epochs, clear stale hover, limit rapid refresh, and do not schedule unimplemented platform collectors.
+- Evidence: Independent normal-use fixtures reproduced the defects; original owners added coverage. Initial frozen source passed both Linux suites, linked natively and passed Windows MSVC cross-check.
+- Blockers: Updated integrated acceptance and independent recheck pending. Native Windows and guest access remain outside scope.
+- Next: Recheck the corrected source; package a neutral-authored handoff without changing the existing published refs.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · paused
+- Work: Independently recheck corrected native source and prepare a portable neutral-authored Git handoff.
+- Evidence: 45 locked Linux default tests, 71 with UI, 26 Rune interaction tests, native link, Windows MSVC cross-type check, 32 independent fixture checks, and project record checks passed. No runtime or communication proof.
+- Blockers: The configured repository write connector assigns account authorship, not the required neutral author. Corrected source is not published. Windows native runtime and a real compositor remain unverified.
+- Next: Fetch the reviewed bundle over the published record checkpoint and use an approved Git transport preserving the bundled author. Leave the base and main unchanged. Compare against the exact published checkpoint for rollback.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · done
+- Work: Owner approved account attribution; publish the independently reviewed offline integration to the authorized return branch only.
+- Evidence: Verified the recovered reviewed bundle and matched all production source, tests, the unchanged lockfile and build manifest. The record guard and diff checks were rerun for this handoff.
+- Blockers: Windows native behavior, real compositor and guest connectivity remain outside this source preview.
+- Next: Review the verified branch and, separately if authorized, exercise a real desktop without connecting a guest. Roll back by reverting this branch-only integration.
