@@ -64,3 +64,7 @@ Integrator · docs/Bluebox-Resources.html, design notes, evidence and records. B
 ## Q3.8 · Cube wordmarks · design/box-wordmarks · closed
 
 Design · docs/marks/wordmarks, evidence/WORDMARKS.md and project records. Base 632f182. Eight candidates rendered and checked in two color schemes. Next: select an identity before touching the application. No integration changes.
+
+## Q3.9 · Facet · design/box-wordmarks · closed
+
+Design · assets/brand, docs/DESIGN.md, evidence/WORDMARKS.md and records. Base 32b413c. Selected Facet. Verified theme variants and icon. Next: use the selected vectors in the native UI follow-up.

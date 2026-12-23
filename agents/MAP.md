@@ -31,3 +31,4 @@
 - docs/marks/ → standalone cube lettering candidates. See evidence/MARKS.md for vector and render checks.
 - docs/Bluebox-Resources.html → Q3.7 Info study with inline box marks and simulated history. Open offline; evidence/RESOURCES.md describes checks.
 - docs/marks/wordmarks/ → adjacent and inline 3D box candidates. See evidence/WORDMARKS.md for visual checks.
+- assets/brand/ → approved Facet wordmarks for light and dark backgrounds and standalone cube. See docs/DESIGN.md.

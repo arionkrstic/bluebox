@@ -224,3 +224,15 @@
 - Evidence: Reworked the initial B and boosted dark-theme contrast on Channel. Verified geometry, alpha, sizes and archive contents on Linux. See evidence/WORDMARKS.md.
 - Blockers: None for the studies. No brand choice or native changes.
 - Next: Compare docs/marks/wordmarks/01-Courier.svg and 05-Facet.svg at header size. To discard, leave this design branch unmerged.
+
+## 2026-12-23 · Q3.9 · Design · design/box-wordmarks · active
+- Work: Record Facet as the selected identity, preserving the exact lettering and cube.
+- Evidence: Wordmark comparison at 32b413c.
+- Blockers: None for design. Native application changes are separate.
+- Next: Match the approved light, dark and icon vectors against the exports.
+
+## 2026-12-23 · Q3.9 · Design · design/box-wordmarks · done
+- Work: Adopt Facet in the design guide. Preserve light and dark lettering with the same three blue planes.
+- Evidence: Verified SVGs against the original exports. A full cell crop picked up the following row in the comparison sheet; checking painted bounds matched both themes and sizes. See evidence/WORDMARKS.md.
+- Blockers: None for the identity. No installed assets changed.
+- Next: Apply assets/brand in the native follow-up and check the header in both themes.

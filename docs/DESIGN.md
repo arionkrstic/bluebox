@@ -1,5 +1,9 @@
 # Rune interface and interaction model
 
+## Brand
+
+Use **Facet** for Bluebox. The three-face blue cube replaces the **o** between the lowercase b and x. Keep the original outlines, colors, spacing and proportions. Do not add a second cube before the name. Use the [light-background wordmark](../assets/brand/bluebox-light.svg) or [dark-background wordmark](../assets/brand/bluebox-dark.svg). Use the [cube alone](../assets/brand/bluebox-icon.svg) for icon-only surfaces. The plain-text and accessible name is **Bluebox**.
+
 ## Main window · current design direction
 
 Open [the resource study](Bluebox-Resources.html) locally. The [previous layout](Bluebox-Workspace.html) remains available for comparison. It is a standalone drawing and interaction reference, not a webview to ship. Keep the native Rust app small. No bottom strip, guest thumbnails, message previews or perpetual UI animations. Use a short tab bar, visible names for the four destinations and labeled icons with hover and keyboard hints for secondary actions.
@@ -9,7 +13,7 @@ Open [the resource study](Bluebox-Resources.html) locally. The [previous layout]
 - **Settings:** separate immediate preferences from pending restart changes. Validate ports and confirm restart. Model and serial selectors here are illustrative fixtures only, not permission to alter an enrolled identity.
 - **Agents:** deny by default. Keep runtime control, diagnostics, monitoring, replies, call audio and camera separate. Scope and expire each grant. The study can only review and clear drafts. It grants nothing.
 
-Select the wordmark to compare Parcel, Lift, Post, Portal, Inbox and Overlap. These are proposed box silhouettes, not an installed identity.
+The older studies predate the Facet selection. Their logo picker is for comparison only, not part of the product.
 
 ### Measurement and retention target
 

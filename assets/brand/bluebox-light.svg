@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="120" viewBox="0 0 420 120" role="img" aria-labelledby="title">
+<title id="title">Bluebox — Facet</title>
+<g id="name" transform="translate(11 17)">
+  <path id="letter-1-B" transform="translate(0 0)" fill="#121D32" fill-rule="evenodd" d="M5 7H37C52 7 61 14 61 26Q61 38 50 42C59 44 64 50 64 60Q64 81 38 81H5Z M20 20V37H36C42 37 46 34 46 28.5S42 20 36 20Z M20 49V68H37C45 68 49 65 49 58.5S45 49 37 49Z"/>
+  <path id="letter-2-l" transform="translate(66 0)" fill="#121D32" fill-rule="evenodd" d="M4 4H18V81H4Z"/>
+  <path id="letter-3-u" transform="translate(88 0)" fill="#121D32" fill-rule="evenodd" d="M4 26H18V58Q18 70 29 70Q42 70 42 55V26H56V81H42V74Q36 82.5 24 82.5Q4 82.5 4 60Z"/>
+  <path id="letter-4-e" transform="translate(148 0)" fill="#121D32" fill-rule="evenodd" d="M56 57H16C17 66 22 71 31 71Q40 71 43 65H56C53 76 44 82.5 30 82.5C13 82.5 2 71 2 53.5S13 24.5 30 24.5Q56 24.5 56 53Z M16.5 47H42Q41 36 30 36Q19 36 16.5 47Z"/>
+  <path id="letter-5-b" transform="translate(207 0)" fill="#121D32" fill-rule="evenodd" d="M4 4H18V33Q24 24.5 36 24.5C51 24.5 61 36 61 53.5S51 82.5 36 82.5Q24 82.5 18 74V81H4Z M17.5 53.5C17.5 64 23 70 32 70C41 70 46.5 64 46.5 53.5S41 37 32 37C23 37 17.5 43 17.5 53.5Z"/>
+  <path id="letter-7-x" transform="translate(341 0)" fill="#121D32" fill-rule="evenodd" d="M0 26H16L28.5 43L40 26H56L36.5 52.5L57 81H40L28 63L15.5 81H-1L19.5 53Z"/>
+</g>
+<g id="cube" transform="translate(284 37) scale(0.66)">
+  <path id="plane-1" fill="#8BD6FF" fill-rule="evenodd" d="M4 26 50 2 96 26 50 50Z"/>
+  <path id="plane-2" fill="#398EFF" fill-rule="evenodd" d="M4 26 50 50V98L4 74Z"/>
+  <path id="plane-3" fill="#205EE5" fill-rule="evenodd" d="M50 50 96 26V74L50 98Z"/>
+</g>
+</svg>

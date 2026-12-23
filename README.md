@@ -56,6 +56,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.6 · done · Draw and check two cube lettering studies
 - [x] Q3.7 · done · Verify a resource-first Info tab and box logo studies
 - [x] Q3.8 · done · Compare eight 3D box and wordmark arrangements
+- [x] Q3.9 · done · Record the approved Facet wordmark and icon
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -338,3 +339,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-23 · Q3.7 — Verified [paired resource history](evidence/RESOURCES.md), spike navigation and six box studies using illustrative data.
 - 2026-12-23 · Q3.8 — Claimed a standalone wordmark comparison.
 - 2026-12-23 · Q3.8 — Compared [eight cube wordmarks](evidence/WORDMARKS.md) in light and dark, including toolbar sizes.
+- 2026-12-23 · Q3.9 — Claimed the selected identity and theme variants.
+- 2026-12-23 · Q3.9 — Selected [Facet](docs/DESIGN.md#brand) and verified the three approved assets.

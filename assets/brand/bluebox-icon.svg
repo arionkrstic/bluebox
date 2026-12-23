@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+<title id="title">Bluebox — Facet icon</title>
+<g id="cube" transform="translate(10 10) scale(1)">
+  <path id="plane-1" fill="#8BD6FF" fill-rule="evenodd" d="M4 26 50 2 96 26 50 50Z"/>
+  <path id="plane-2" fill="#398EFF" fill-rule="evenodd" d="M4 26 50 50V98L4 74Z"/>
+  <path id="plane-3" fill="#205EE5" fill-rule="evenodd" d="M50 50 96 26V74L50 98Z"/>
+</g>
+</svg>
