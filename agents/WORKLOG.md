@@ -188,3 +188,15 @@
 - Evidence: Fixed 18 px of excess scroll at 1100 × 704. Verified the revised layout, teardown, synthetic averages, masked copy payloads and restart validation in Linux Chromium. See evidence/WORKSPACE.md.
 - Blockers: No native embedded surface, telemetry, agent server or operating system changes tested or delivered by this study.
 - Next: Open docs/Bluebox-Workspace.html offline; compare the logo choices. Before integration measure an isolated non-VNC Rust surface across detach and return. For the earlier design use docs/Bluebox-Window.html at 8b59698.
+
+## 2026-12-23 · Q3.6 · Integrator · design/desktop-window · active
+- Work: Claim two vector studies of a three-face Bluebox mark.
+- Evidence: Confirmed the previous study at ba4f359 and inspected the existing palette.
+- Blockers: None for artwork; adoption is a separate choice.
+- Next: Render both marks on light and dark backgrounds and verify projected lettering.
+
+## 2026-12-23 · Q3.6 · Integrator · design/desktop-window · done
+- Work: Draw a folded B and a double B, with custom lowercase lettering following the right face.
+- Evidence: Checked path transforms, transparent margins and raster results on light and dark. See evidence/MARKS.md.
+- Blockers: None for artwork. Neither option is installed.
+- Next: Compare docs/marks/Folded-B.svg and docs/marks/Double-B.svg. The earlier workspace at ba4f359 remains unchanged.

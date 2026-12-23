@@ -53,6 +53,7 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - [x] Q3.3 · done · Animate native controls and disclosure, verify settling and reduced motion
 - [x] Q3.4 · done · Explore a full desktop window, tab navigation and quick status in an offline design study
 - [x] Q3.5 · done · Verify the four-tab workspace study, viewer teardown and sample resource graphs
+- [x] Q3.6 · done · Draw and check two cube lettering studies
 
 ### G1 · Apple permissions and project clearance · blocked
 
@@ -329,3 +330,5 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-22 · Q3.4 — Added a [full-window study](docs/Bluebox-Window.html) with an illustrated display. The Rune build is unchanged.
 - 2026-12-22 · Q3.5 — Claimed a display-first workspace study with four tabs and alternate marks.
 - 2026-12-23 · Q3.5 — Verified [four-tab interactions](evidence/WORKSPACE.md), illustrated display teardown, sample charts and four logo options. No native changes.
+- 2026-12-23 · Q3.6 — Claimed a three-face cube lettering study.
+- 2026-12-23 · Q3.6 — Added [Folded B](docs/marks/Folded-B.svg) and [Double B](docs/marks/Double-B.svg) as standalone logo candidates.

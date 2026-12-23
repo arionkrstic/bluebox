@@ -28,3 +28,4 @@
 - docs/Bluebox-studies.html → earlier R1 messaging study only. Open offline; choose a state and theme. The illustrative controls have no runtime access.
 - docs/MESSAGING.md → M1 / C1 CLI, stream, staging and uncertain delivery. docs/SECURITY.md → privacy and grants. docs/TESTING.md → E1 fixture and T1 budgets. docs/RELEASE.md → D1 packaging and removal.
 - evidence/REVIEW.md → P0.5 document and mockup checks, scope limits and reproduction criteria. A1.1–A1.5 are in README.md; docs/CALLS.md defines both call boundaries.
+- docs/marks/ → standalone cube lettering candidates. See evidence/MARKS.md for vector and render checks.

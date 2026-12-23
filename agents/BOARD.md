@@ -52,3 +52,7 @@ Integrator · docs/Bluebox-Window.html, design notes and records. Compact Rune b
 ## Q3.5 · Four-tab workspace · design/desktop-window · closed
 
 Integrator · docs/Bluebox-Workspace.html, design notes, tests and records. Q3.4 verified at 8b59698. No guest, network or native changes. Browser checks passed (evidence/WORKSPACE.md). Next: evaluate the Rust shell with an isolated surface before any native display integration. No assignments open for Q3.5.
+
+## Q3.6 · Cube lettering · design/desktop-window · closed
+
+Integrator · docs/marks, design records. Base ba4f359. Compare a folded B and repeated B with lowercase outlines on the right. Verified both standalone vectors (evidence/MARKS.md). Next: choose a mark before changing the app.
