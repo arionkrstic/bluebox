@@ -48,6 +48,10 @@ It remains a separate optional service. A Linux development machine must not dep
 
 Only this checklist owns status. **Done** means the named evidence exists, **active** means claimed, **ready** needs no technical prerequisite, **blocked** needs a dependency or approval, **unverified** awaits proof, **deferred** is deliberately outside the first release. Readiness never grants permission to run tests.
 
+### Q3 · Communications refocus · active
+
+- [ ] Q3.1 · active · Restore a single communications runtime, call targets and compact status design
+
 ### B2 · Reuse before building · ready
 
 - [x] B2.1 · done · Replan local machines, host support and delegated access
@@ -280,3 +284,4 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 - 2026-12-19 · D1.4 — Enabled private security reporting and required all three checks on main, including for administrators.
 - 2026-12-22 · B2.1 — Claimed the multi-host, multi-guest redesign and comparison with existing tools.
 - 2026-12-22 · B2.1 — Reframed Bluebox around personal and agent VMs, with firmware guidance, storage budgets and an engine comparison before implementation.
+- 2026-12-22 · Q3.1 — Claimed a communications-only plan and archived the prior UI baseline.

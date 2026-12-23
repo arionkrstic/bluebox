@@ -11,6 +11,10 @@ README owns status. This file records claims and handoffs. SSD only for this pro
 
 - B2.1 · Integrator · docs/modular-machines · README, ROADMAP, agents, docs and evidence · design handoff. No active implementation. Next: B2.2 using docs/TESTING.md on an approved disposable lab. Do not use a personal guest.
 
+## Q3.1 · Communications review · docs/communications · active
+
+Integrator owns README, ROADMAP, agents, docs and evidence. Start from 08e7b52; retain preview sources and earlier study. Verify roadmap continuity, mockup and gates. Independent read-only checks: C01 → A1 media failure cases; C02 → S1 releases and memory; C03 → J3 setup and access. No guest or personal data access.
+
 ## Preview assignment ledger
 
 All 15 assignments closed. B15 approved the exact source tree only. See the D1.5 record and [host evidence](../evidence/HOST.md). No remaining preview claims. Future work uses a short branch, the progress hook and verified GitHub checks.

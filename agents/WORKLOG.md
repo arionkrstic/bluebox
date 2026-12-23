@@ -120,3 +120,8 @@
 - Evidence: Reviewed five upstream projects, including Nido source. Checked the expanded 134-item roadmap against the 91 prior IDs. See evidence/REPLAN.md and docs/TESTING.md. No product code changed.
 - Blockers: Nido integration, Windows and macOS qualification, guest isolation and small-memory performance remain untested. Contributor instructions unchanged; an optional edit timed out.
 - Next: B2.2, compare Nido with direct QEMU in an approved Linux fixture. If both fail, publish the failing case before adding code. Revert planning decisions with a logged change, never by removing historical IDs.
+## 2026-12-22 · Q3.1 · Integrator · docs/communications · active
+- Work: Claimed a communications-only plan and archived the prior UI baseline.
+- Evidence: Verified the v02 history tag at 08e7b52; assigned three independent design checks.
+- Blockers: No authorization for live accounts, calls, machine changes or release.
+- Next: Review supported interfaces and scoped agent guidance; verify the design and all retained IDs.
