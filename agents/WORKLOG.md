@@ -218,3 +218,9 @@
 - Evidence: Clean design/desktop-window at 632f182da609087b5bfd738c736087652d8d03f1, tree 91cecdf9360ad5b2307e46b70383ffd60883a97c; resource visual reference blob ecdfe874ee32c225c5a81531db0d47cef8e87a55.
 - Blockers: Guest, Apple account, Windows native and live messaging checks are outside this isolated round.
 - Next: Establish locked Rust baselines; show unsupported features unavailable and keep published work on the return branch.
+
+## 2026-12-23 · Q3.7 · Bluebox Contributor · dot/bluebox-integration-r1 · active
+- Work: Establish the pinned baseline and coordinate the shared application, shell, resource, plot and preference contracts.
+- Evidence: Rust 1.100.1, cargo fmt, 13 locked default tests, 19 locked UI-feature tests and progress fixtures passed on Linux. The first link exhausted RAM storage; an isolated single-job retry passed after scratch recovery.
+- Blockers: No Windows desktop or live runtime approved.
+- Next: Integrate native panes and actual local model state; drive offline negative cases and freeze for independent review.

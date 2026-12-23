@@ -295,6 +295,8 @@ Only this checklist owns status. **Done** means the named evidence exists, **act
 
 ## Progress
 
+- 2026-12-23 · Q3.7 — Locked Linux baseline passed: 13 CLI/library and 19 UI-feature tests; native integration in progress.
+
 - 2026-12-23 · Q3.7 — Claim the isolated native resource and settings integration; guest and communications gates remain blocked.
 
 - 2026-12-19 · P0.1 — Claimed the clean planning repository and contributor checks.

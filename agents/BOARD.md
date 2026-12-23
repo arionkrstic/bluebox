@@ -63,4 +63,4 @@ Integrator · docs/Bluebox-Resources.html, design notes, evidence and records. B
 
 ## Q3.7 · Native integration · dot/bluebox-integration-r1 · active
 
-Bluebox Contributor · native Rust entry point, Rune panes, resource fixtures, safe local preferences, records. Verified exact resource-design source. Next: establish locked Linux baseline, integrate the offline vertical slice and independently review. No guest or account actions.
+Bluebox Contributor · native Rust entry point, Rune panes, resource fixtures, safe local preferences, records. Verified exact resource-design source. Locked baseline: 13 default and 19 UI-feature tests. Next: integrate the offline vertical slice and independently review. No guest or account actions.
